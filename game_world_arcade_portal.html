@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME WORLD — ゲームワールド | Akihabara Retro Arcade</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        jp: {
+                            obsidian: '#090a14',
+                            card: '#111426',
+                            border: '#272b47',
+                            torii: '#ff2a5f',
+                            crimson: '#e60039',
+                            lantern: '#ffb703',
+                            gold: '#ffd166',
+                            sakura: '#ff758f',
+                            cyan: '#00f5d4',
+                            indigo: '#1d1e3a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'Noto Sans JP', 'sans-serif'],
+                        jp: ['Noto Sans JP', 'sans-serif'],
+                        arcade: ['"Press Start 2P"', 'monospace'],
+                        display: ['Orbitron', 'Noto Sans JP', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Press Start 2P, Noto Sans JP, Space Grotesk, Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@600;700;900&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+            background-color: #090a14;
+            color: #f8fafc;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* Traditional Seigaiha (Wave) Subtle Overlay Pattern */
+        .seigaiha-bg {
+            background-color: #090a14;
+            background-image: 
+                radial-gradient(circle at 100% 150%, #090a14 24%, #15182e 25%, #15182e 28%, #090a14 29%, #090a14 36%, #15182e 36%, #15182e 40%, transparent 40%, transparent),
+                radial-gradient(circle at 0    150%, #090a14 24%, #15182e 25%, #15182e 28%, #090a14 29%, #090a14 36%, #15182e 36%, #15182e 40%, transparent 40%, transparent),
+                radial-gradient(circle at 50%  100%, #15182e 10%, #090a14 11%, #090a14 23%, #15182e 24%, #15182e 30%, #090a14 31%, #090a14 43%, #15182e 44%, #15182e 50%, #090a14 51%, #090a14 63%, #15182e 64%, #15182e 71%, transparent 71%, transparent),
+                radial-gradient(circle at 100% 50%, #15182e 5%, #090a14 6%, #090a14 15%, #15182e 16%, #15182e 20%, #090a14 21%, #090a14 30%, #15182e 31%, #15182e 35%, #090a14 36%, #090a14 45%, #15182e 46%, #15182e 49%, transparent 50%, transparent),
+                radial-gradient(circle at 0    50%, #15182e 5%, #090a14 6%, #090a14 15%, #15182e 16%, #15182e 20%, #090a14 21%, #090a14 30%, #15182e 31%, #15182e 35%, #090a14 36%, #090a14 45%, #15182e 46%, #15182e 49%, transparent 50%, transparent);
+            background-size: 60px 30px;
+        }
+
+        /* Akihabara Neon Glow Effects */
+        .torii-glow {
+            box-shadow: 0 0 18px rgba(255, 42, 95, 0.35), inset 0 0 10px rgba(255, 42, 95, 0.15);
+        }
+        .lantern-glow {
+            box-shadow: 0 0 18px rgba(255, 183, 3, 0.35);
+        }
+        .cyan-neon-glow {
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.35);
+        }
+        .neon-text-torii {
+            text-shadow: 0 0 10px rgba(255, 42, 95, 0.8), 0 0 24px rgba(255, 117, 143, 0.5);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.75);
+        }
+
+        /* Floating Sakura Petals Animation */
+        .sakura-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+        .sakura-petal {
+            position: absolute;
+            top: -10%;
+            background: linear-gradient(135deg, #ffb7c5, #ff758f);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.55;
+            animation: fall-sakura linear infinite;
+            box-shadow: 0 0 6px rgba(255, 117, 143, 0.4);
+        }
+        @keyframes fall-sakura {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(110vh) translateX(80px) rotate(540deg);
+                opacity: 0;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090a14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272b47;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2a5f;
+        }
+
+        /* Lantern Sway Animation */
+        @keyframes lantern-sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .animate-lantern {
+            transform-origin: top center;
+            animation: lantern-sway 4s ease-in-out infinite;
+        }
+
+        canvas {
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col seigaiha-bg text-slate-100 antialiased relative">
+
+    <!-- FLOATING SAKURA PETALS OVERLAY -->
+    <div id="sakura-layer" class="sakura-container" aria-hidden="true"></div>
+
+    <!-- TOP HEADER (AKIHABARA NEON + TORII ACCENT) -->
+    <header class="sticky top-0 z-30 bg-[#0d1021]/90 backdrop-blur-md border-b-2 border-jp-torii/60 px-4 py-3 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Brand & Torii Logo -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="setActiveTab('all')">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-jp-torii via-jp-crimson to-jp-lantern flex items-center justify-center text-white text-2xl shadow-lg torii-glow group-hover:scale-105 transition-transform">
+                    ⛩️
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-display font-black tracking-wider bg-gradient-to-r from-jp-torii via-jp-sakura to-jp-gold bg-clip-text text-transparent leading-none">
+                            GAME WORLD
+                        </h1>
+                        <span class="hidden sm:inline-block text-xs font-jp font-black px-2 py-0.5 rounded bg-jp-torii/20 border border-jp-torii/50 text-jp-sakura">
+                            ゲームワールド
+                        </span>
+                    </div>
+                    <p class="text-[10px] font-bold text-jp-cyan tracking-widest uppercase mt-1">
+                        秋葉原レトロアーケード • 50 Mini-Games
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-1 sm:gap-1.5 bg-[#090a14]/90 p-1.5 rounded-2xl border border-jp-border text-xs sm:text-sm font-bold">
+                <button id="nav-tab-all" onclick="setActiveTab('all')" class="px-3 py-1.5 rounded-xl transition-all bg-gradient-to-r from-jp-torii to-jp-crimson text-white shadow-md">
+                    <i class="fa-solid fa-torii-gate mr-1.5"></i>すべて • All
+                </button>
+                <button id="nav-tab-recommended" onclick="setActiveTab('recommended')" class="px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">
+                    <i class="fa-solid fa-lantern mr-1.5 text-jp-lantern"></i>おすすめ • For You
+                </button>
+                <button id="nav-tab-favorites" onclick="setActiveTab('favorites')" class="px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">
+                    <i class="fa-solid fa-heart mr-1.5 text-jp-sakura"></i>お気に入り (<span id="fav-count">0</span>)
+                </button>
+                <button id="nav-tab-scores" onclick="setActiveTab('scores')" class="px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">
+                    <i class="fa-solid fa-trophy mr-1.5 text-jp-gold"></i>ハイスコア
+                </button>
+            </nav>
+
+            <!-- Player Profile Badge -->
+            <div id="player-profile-badge" class="flex items-center gap-2.5 bg-[#090a14]/95 border border-jp-lantern/40 rounded-2xl px-3 py-1.5 lantern-glow">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-jp-torii to-amber-500 text-white flex items-center justify-center font-bold text-lg shadow">
+                    <span id="badge-avatar-icon">🦊</span>
+                </div>
+                <div class="text-left hidden sm:block">
+                    <div class="flex items-center gap-1.5">
+                        <span id="badge-nickname" class="font-bold text-sm text-white leading-none">Kitsune</span>
+                        <span id="badge-age-tag" class="text-[10px] bg-jp-torii/20 text-jp-sakura font-bold px-1.5 py-0.5 rounded border border-jp-torii/40">Ages 7–10</span>
+                    </div>
+                    <div class="text-[11px] text-jp-gold font-bold flex items-center gap-1 mt-0.5">
+                        <i class="fa-solid fa-coins text-[10px]"></i> <span id="badge-total-xp">0 XP</span>
+                    </div>
+                </div>
+                <button onclick="openPlayerSetupModal()" title="プレイヤー設定 • Player Setup" class="ml-1 p-2 text-slate-300 hover:text-jp-cyan hover:bg-slate-800/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-user-gear text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+
+        <!-- SEARCH & FILTER RIBBON -->
+        <section id="filter-controls-section" class="bg-jp-card/90 backdrop-blur-md border border-jp-border rounded-2xl p-4 shadow-xl flex flex-col lg:flex-row gap-4 items-center justify-between">
+            <!-- Search Input -->
+            <div class="relative w-full lg:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-jp-sakura text-sm"></i>
+                <input type="text" id="search-input" placeholder="検索 • Search 50 Japanese arcade games..." oninput="onSearchOrFilterChange()" 
+                       class="w-full bg-[#090a14] border border-jp-border focus:border-jp-torii text-sm text-white rounded-xl pl-10 pr-4 py-2.5 outline-none transition-all placeholder:text-slate-500">
+            </div>
+
+            <!-- Filter & Sort Selectors -->
+            <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                <!-- Age Bracket -->
+                <div class="flex-1 sm:flex-initial">
+                    <label class="block text-[10px] text-jp-sakura font-bold uppercase tracking-wider mb-1">年齢 • Age Bracket</label>
+                    <select id="age-filter-select" onchange="onSearchOrFilterChange()" class="w-full bg-[#090a14] border border-jp-border text-xs font-bold text-jp-cyan rounded-xl px-3 py-2 outline-none focus:border-jp-cyan transition-all cursor-pointer">
+                        <option value="ALL">All Ages • 全年齢 (50)</option>
+                        <option value="3-6">Ages 3–6 • 幼児 (Little Tanuki)</option>
+                        <option value="7-10">Ages 7–10 • 小学生 (Junior Ninja)</option>
+                        <option value="11-15">Ages 11–15 • 中高生 (Cyber Ronin)</option>
+                        <option value="16-20">Ages 16–20 • プロ (Akiba Pro)</option>
+                        <option value="20+">Ages 20+ • 達人 (Shogun Master)</option>
+                    </select>
+                </div>
+
+                <!-- Genre -->
+                <div class="flex-1 sm:flex-initial">
+                    <label class="block text-[10px] text-jp-sakura font-bold uppercase tracking-wider mb-1">ジャンル • Genre</label>
+                    <select id="genre-filter-select" onchange="onSearchOrFilterChange()" class="w-full bg-[#090a14] border border-jp-border text-xs font-bold text-jp-sakura rounded-xl px-3 py-2 outline-none focus:border-jp-torii transition-all cursor-pointer">
+                        <option value="ALL">All Genres • 全ジャンル</option>
+                        <option value="Puzzle & Brain">🧩 Puzzle & Brain • パズル</option>
+                        <option value="Action & Arcade">⚡ Action & Arcade • アクション</option>
+                        <option value="Racing & Sim">🚄 Racing & Sim • レース</option>
+                        <option value="Strategy & Board">♟️ Strategy & Board • ボード</option>
+                        <option value="Creative & Sports">🥁 Creative & Sports • クリエイティブ</option>
+                    </select>
+                </div>
+
+                <!-- Sort -->
+                <div class="flex-1 sm:flex-initial">
+                    <label class="block text-[10px] text-jp-sakura font-bold uppercase tracking-wider mb-1">並び替え • Sort By</label>
+                    <select id="sort-select" onchange="onSearchOrFilterChange()" class="w-full bg-[#090a14] border border-jp-border text-xs font-bold text-jp-gold rounded-xl px-3 py-2 outline-none focus:border-jp-lantern transition-all cursor-pointer">
+                        <option value="popular">Popularity • 人気順</option>
+                        <option value="newest">Newest • 新着順</option>
+                        <option value="name">Alphabetical (A–Z)</option>
+                        <option value="highscore">Best Score • ハイスコア</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- AKIHABARA HERO BANNER -->
+        <section id="hero-banner" class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1a0b1c] via-[#111426] to-[#0c1d2c] border-2 border-jp-torii/40 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl torii-glow">
+            <!-- Decorative Lanterns -->
+            <div class="hidden lg:flex flex-col items-center absolute top-0 right-1/3 animate-lantern opacity-80 pointer-events-none">
+                <div class="w-0.5 h-4 bg-jp-gold"></div>
+                <div class="px-2.5 py-2 rounded-full bg-gradient-to-b from-jp-torii to-amber-600 border border-jp-gold text-white font-jp font-black text-xs shadow-lg lantern-glow">
+                    祭
+                </div>
+            </div>
+
+            <div class="relative z-10 max-w-xl text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-jp-torii/20 border border-jp-torii/50 text-jp-sakura text-xs font-bold mb-3">
+                    <span>🏮</span> <span id="banner-age-headline">秋葉原ゲームセンター • Akihabara Arcade Hub</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-black text-white leading-tight mb-2">
+                    ようこそ, <span id="banner-player-name" class="text-jp-cyan neon-text-cyan">Kitsune</span>!
+                </h2>
+                <p class="text-sm text-slate-300 leading-relaxed mb-5" id="banner-player-desc">
+                    Step into Tokyo's neon retro arcade! Play 50 handcrafted Japanese-themed mini-games across 10 classic arcade & puzzle engines.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs">
+                    <button onclick="playRandomGame()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-jp-torii to-jp-crimson hover:from-pink-500 hover:to-rose-500 font-extrabold text-white shadow-lg shadow-jp-torii/30 transition-all flex items-center gap-2 transform hover:scale-105">
+                        <i class="fa-solid fa-dice"></i> おまかせ • Random Game
+                    </button>
+                    <button onclick="setActiveTab('recommended')" class="px-5 py-3 rounded-xl bg-[#090a14] hover:bg-slate-800 font-bold text-jp-gold border border-jp-lantern/50 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> For Your Age
+                    </button>
+                </div>
+            </div>
+
+            <!-- Player Arcade Card Stats -->
+            <div class="relative z-10 grid grid-cols-2 gap-3 w-full md:w-auto min-w-[260px]">
+                <div class="bg-[#090a14]/90 border border-jp-border p-3.5 rounded-2xl text-center">
+                    <div class="text-2xl font-display font-black text-jp-torii" id="stat-played-count">0</div>
+                    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">プレイ数 • Played</div>
+                </div>
+                <div class="bg-[#090a14]/90 border border-jp-border p-3.5 rounded-2xl text-center">
+                    <div class="text-2xl font-display font-black text-jp-gold" id="stat-high-score-count">0</div>
+                    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">記録 • High Scores</div>
+                </div>
+                <div class="bg-[#090a14]/90 border border-jp-cyan/30 p-3.5 rounded-2xl text-center col-span-2">
+                    <div class="text-xs text-slate-300 font-semibold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-torii-gate text-jp-cyan"></i> 称号 Rank: <span id="stat-rank-title" class="font-bold text-jp-cyan">見習い • Arcade Novice</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAMES CATALOG SECTION -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg sm:text-xl font-display font-extrabold text-white flex items-center gap-2.5">
+                    <span class="text-jp-torii">🏮</span>
+                    <span id="grid-title-text">アーケード一覧 • Arcade Catalog</span>
+                    <span id="grid-count-badge" class="text-xs bg-jp-card border border-jp-torii/40 text-jp-sakura px-3 py-0.5 rounded-full font-bold">50 Games</span>
+                </h3>
+            </div>
+
+            <!-- 50 Games Responsive Grid -->
+            <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty Filter Fallback -->
+            <div id="no-games-found" class="hidden py-16 text-center bg-jp-card/70 border border-jp-border rounded-2xl my-4">
+                <div class="text-5xl mb-3">👻</div>
+                <h4 class="text-lg font-bold text-slate-200">ゲームが見つかりません • No Games Found</h4>
+                <p class="text-xs text-slate-400 mt-1">Try resetting your search or age/genre filters.</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-jp-torii hover:bg-jp-crimson text-white text-xs font-bold rounded-xl transition-all">
+                    Reset Filters • リセット
+                </button>
+            </div>
+        </section>
+
+        <!-- HIGH SCORES HALL OF FAME (Hidden by default) -->
+        <section id="high-scores-section" class="hidden bg-jp-card border border-jp-lantern/40 rounded-2xl p-6 shadow-2xl">
+            <h3 class="text-xl font-display font-extrabold text-jp-gold flex items-center gap-2.5 mb-4">
+                <span>🏆</span> ハイスコア殿堂 • Personal Hall of Fame
+            </h3>
+            <div id="high-scores-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 mt-auto bg-[#06070e] border-t border-jp-border px-4 py-6 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-jp-torii/20 border border-jp-torii/40 text-jp-sakura flex items-center justify-center font-bold text-sm">⛩️</span>
+                <p class="font-semibold text-slate-300">GAME WORLD — ゲームワールド • 50 Playable Japanese Retro Mini-Games</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openPlayerSetupModal()" class="hover:text-jp-cyan transition-colors font-semibold">
+                    <i class="fa-solid fa-user-gear mr-1"></i> プレイヤー設定 • Profile
+                </button>
+                <button onclick="showResetConfirm()" class="text-jp-torii hover:text-rose-400 transition-colors font-semibold">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Reset Data
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CUSTOM CONFIRMATION BANNER (No browser confirm()) -->
+    <div id="custom-confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-jp-card border-2 border-jp-torii rounded-2xl p-6 max-w-sm w-full text-center shadow-2xl">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h4 class="text-lg font-extrabold text-white mb-1">データをリセットしますか？</h4>
+            <p class="text-xs text-slate-300 mb-5">Reset all saved high scores, favorites, and XP?</p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancel</button>
+                <button onclick="executeResetProgress()" class="px-4 py-2 rounded-xl bg-jp-torii hover:bg-jp-crimson text-xs font-bold text-white">Reset All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLAYER SETUP MODAL (JAPANESE MOTIFS) -->
+    <div id="player-setup-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="bg-[#0e1122] border-2 border-jp-torii/60 w-full max-w-2xl rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden torii-glow max-h-[92vh] overflow-y-auto">
+            
+            <div class="text-center mb-5">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-jp-torii to-jp-lantern text-3xl shadow-lg mb-2">
+                    ⛩️
+                </div>
+                <h2 class="text-xl sm:text-2xl font-display font-black text-white tracking-wide">
+                    プレイヤー設定 • PLAYER SETUP
+                </h2>
+                <p class="text-xs text-jp-sakura mt-1">Customize your Akihabara arcade pass, spirit avatar, and age bracket</p>
+            </div>
+
+            <!-- Nickname Input -->
+            <div class="mb-5">
+                <label class="block text-xs font-bold text-jp-gold uppercase tracking-wider mb-1.5 text-left">ニックネーム • Player Nickname</label>
+                <div class="relative">
+                    <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-jp-torii"></i>
+                    <input type="text" id="modal-nickname-input" placeholder="Enter your arcade name (e.g., TokyoDrift)..." maxlength="16"
+                           class="w-full bg-[#090a14] border border-jp-border focus:border-jp-cyan text-white font-bold rounded-xl pl-10 pr-4 py-2.5 outline-none text-sm transition-all">
+                </div>
+                <p id="nickname-error" class="hidden text-xs text-jp-torii mt-1 text-left font-semibold">Please enter at least 2 characters.</p>
+            </div>
+
+            <!-- Japanese Motif Avatar Selection -->
+            <div class="mb-5">
+                <label class="block text-xs font-bold text-jp-gold uppercase tracking-wider mb-2 text-left">アバター選択 • Choose Spirit Avatar</label>
+                <div class="grid grid-cols-4 sm:grid-cols-8 gap-2" id="avatar-options-container">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Age Category Selection -->
+            <div class="mb-6">
+                <label class="block text-xs font-bold text-jp-gold uppercase tracking-wider mb-2 text-left">年齢カテゴリー • Age Bracket</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                    <div onclick="selectAgeCategory('3-6')" id="age-card-3-6" class="age-card-btn p-3 rounded-2xl bg-[#090a14] border-2 border-jp-border hover:border-jp-sakura cursor-pointer transition-all flex items-center gap-3">
+                        <span class="text-2xl">🍡</span>
+                        <div class="text-left">
+                            <div class="text-xs font-extrabold text-white">Ages 3–6 • 幼児</div>
+                            <div class="text-[10px] text-jp-sakura font-semibold">Little Tanuki</div>
+                        </div>
+                    </div>
+                    <div onclick="selectAgeCategory('7-10')" id="age-card-7-10" class="age-card-btn p-3 rounded-2xl bg-[#090a14] border-2 border-jp-border hover:border-jp-torii cursor-pointer transition-all flex items-center gap-3">
+                        <span class="text-2xl">🦊</span>
+                        <div class="text-left">
+                            <div class="text-xs font-extrabold text-white">Ages 7–10 • 小学生</div>
+                            <div class="text-[10px] text-jp-torii font-semibold">Junior Ninja</div>
+                        </div>
+                    </div>
+                    <div onclick="selectAgeCategory('11-15')" id="age-card-11-15" class="age-card-btn p-3 rounded-2xl bg-[#090a14] border-2 border-jp-border hover:border-jp-cyan cursor-pointer transition-all flex items-center gap-3">
+                        <span class="text-2xl">⚡</span>
+                        <div class="text-left">
+                            <div class="text-xs font-extrabold text-white">Ages 11–15 • 中高生</div>
+                            <div class="text-[10px] text-jp-cyan font-semibold">Cyber Ronin</div>
+                        </div>
+                    </div>
+                    <div onclick="selectAgeCategory('16-20')" id="age-card-16-20" class="age-card-btn p-3 rounded-2xl bg-[#090a14] border-2 border-jp-border hover:border-jp-lantern cursor-pointer transition-all flex items-center gap-3">
+                        <span class="text-2xl">👹</span>
+                        <div class="text-left">
+                            <div class="text-xs font-extrabold text-white">Ages 16–20 • プロ</div>
+                            <div class="text-[10px] text-jp-lantern font-semibold">Akiba Pro</div>
+                        </div>
+                    </div>
+                    <div onclick="selectAgeCategory('20+')" id="age-card-20+" class="age-card-btn p-3 rounded-2xl bg-[#090a14] border-2 border-jp-border hover:border-emerald-400 cursor-pointer transition-all flex items-center gap-3 sm:col-span-2 md:col-span-2">
+                        <span class="text-2xl">🏯</span>
+                        <div class="text-left">
+                            <div class="text-xs font-extrabold text-white">Ages 20+ • 達人</div>
+                            <div class="text-[10px] text-emerald-400 font-semibold">Shogun Master</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save & Start Button -->
+            <button onclick="savePlayerProfile()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-jp-torii via-jp-crimson to-jp-lantern hover:brightness-110 font-display font-black text-white shadow-xl transition-all text-sm tracking-wider">
+                スタート • ENTER ARCADE <i class="fa-solid fa-torii-gate ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE GAME MODAL -->
+    <div id="game-modal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md hidden">
+        <div class="bg-[#0e1122] border-2 border-jp-torii/60 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[95vh] torii-glow">
+            
+            <!-- Modal Header -->
+            <div class="bg-[#090a14] px-4 py-3 border-b border-jp-border flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="game-modal-icon" class="text-2xl sm:text-3xl">🎮</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 id="game-modal-title" class="font-display font-extrabold text-sm sm:text-base text-white">Game Title</h3>
+                            <span id="game-modal-age" class="text-[10px] font-bold px-2 py-0.5 rounded bg-jp-torii/20 text-jp-sakura border border-jp-torii/40">Ages 7–10</span>
+                        </div>
+                        <p id="game-modal-genre" class="text-[11px] text-jp-cyan font-medium">Action & Arcade</p>
+                    </div>
+                </div>
+
+                <!-- Sound & Close -->
+                <div class="flex items-center gap-2">
+                    <button id="sound-toggle-btn" onclick="toggleAudio()" title="Mute / Unmute Sound" class="w-9 h-9 rounded-xl bg-slate-900 border border-jp-border hover:border-jp-cyan text-slate-200 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                    <button onclick="closeGameModal()" title="Exit Game" class="w-9 h-9 rounded-xl bg-slate-900 border border-jp-border hover:border-jp-torii text-slate-200 hover:text-jp-torii flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Score & Controls Hint Ribbon -->
+            <div class="bg-[#12162b] border-b border-jp-border px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                <div class="flex items-center gap-4">
+                    <span class="text-jp-gold"><i class="fa-solid fa-coins mr-1"></i> SCORE: <span id="game-score-display" class="text-white text-sm font-display">0</span></span>
+                    <span class="text-jp-cyan"><i class="fa-solid fa-crown mr-1"></i> BEST: <span id="game-best-display" class="text-white text-sm font-display">0</span></span>
+                </div>
+                <div id="game-instruction-text" class="text-slate-300 font-normal text-right truncate max-w-xs sm:max-w-md">
+                    Use Arrow Keys, Mouse/Touch, or On-Screen Controls.
+                </div>
+            </div>
+
+            <!-- Play Area Container -->
+            <div class="relative bg-[#070811] flex-grow flex items-center justify-center overflow-hidden min-h-[320px] sm:min-h-[410px]">
+                
+                <!-- Responsive HTML5 Canvas -->
+                <canvas id="game-canvas" class="max-w-full max-h-[460px] object-contain rounded-xl shadow-inner"></canvas>
+                
+                <!-- Interactive DOM Game Container -->
+                <div id="game-dom-container" class="hidden w-full h-full p-4 flex items-center justify-center overflow-y-auto"></div>
+
+                <!-- Start / Game Over Overlay -->
+                <div id="game-overlay" class="absolute inset-0 bg-[#090a14]/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-10">
+                    <div id="overlay-icon" class="text-5xl mb-3 animate-bounce">⛩️</div>
+                    <div class="text-[10px] font-jp font-bold text-jp-sakura tracking-widest uppercase mb-1" id="overlay-jp-sub">準備完了 • READY PLAYER ONE</div>
+                    <h4 id="overlay-title" class="text-2xl font-display font-black text-white mb-2">Ready to Play?</h4>
+                    <p id="overlay-subtitle" class="text-xs text-slate-300 max-w-sm mb-6">Beat the high score and earn Arcade XP!</p>
+                    
+                    <button id="overlay-action-btn" onclick="startCurrentGame()" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-jp-torii to-jp-lantern hover:brightness-110 text-white font-display font-black text-sm tracking-wider shadow-xl transition-all transform hover:scale-105">
+                        スタート • START
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Bottom Touch & State Control Bar -->
+            <div class="bg-[#090a14] px-4 py-3 border-t border-jp-border flex flex-wrap items-center justify-between gap-3">
+                <!-- Touch / On-Screen Controls -->
+                <div id="mobile-touch-controls" class="flex items-center gap-2">
+                    <button id="btn-touch-left" class="px-4 py-2.5 bg-slate-900 border border-jp-border hover:border-jp-cyan active:bg-jp-cyan/20 rounded-xl text-white font-bold text-sm transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button id="btn-touch-action" class="px-4 py-2.5 bg-gradient-to-r from-jp-torii to-jp-crimson active:scale-95 rounded-xl text-white font-bold text-xs uppercase tracking-wider shadow">
+                        ACTION / 技
+                    </button>
+                    <button id="btn-touch-right" class="px-4 py-2.5 bg-slate-900 border border-jp-border hover:border-jp-cyan active:bg-jp-cyan/20 rounded-xl text-white font-bold text-sm transition-all">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 ml-auto">
+                    <button id="btn-game-pause" onclick="togglePauseGame()" class="px-3.5 py-2 bg-slate-900 border border-jp-border hover:border-jp-gold rounded-xl text-slate-200 text-xs font-bold transition-all">
+                        <i class="fa-solid fa-pause mr-1 text-jp-gold"></i> Pause
+                    </button>
+                    <button onclick="restartCurrentGame()" class="px-3.5 py-2 bg-slate-900 border border-jp-border hover:border-jp-cyan rounded-xl text-jp-cyan text-xs font-bold transition-all">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Restart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: SAKURA PARTICLES, JAPANESE AUDIO SYNTH & 50 GAMES -->
+    <script>
+        // -------------------------------------------------------------
+        // 1. FLOATING SAKURA PETALS GENERATOR
+        // -------------------------------------------------------------
+        function initSakuraPetals() {
+            const container = document.getElementById('sakura-layer');
+            if (!container) return;
+            const petalCount = 22;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'sakura-petal';
+                const size = Math.random() * 9 + 7;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 0.75}px`;
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.animationDuration = `${Math.random() * 9 + 9}s`;
+                petal.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(petal);
+            }
+        }
+
+        // -------------------------------------------------------------
+        // 2. WEB AUDIO API: JAPANESE CHIPTUNE / TAIKO / KOTO SOUND FX
+        // -------------------------------------------------------------
+        let audioCtx = null;
+        let isAudioMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Japanese Yo/In Pentatonic Scale Frequencies (D, E, G, A, B, D5, E5)
+        const JP_PENTATONIC = [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25, 783.99];
+
+        function playSound(type) {
+            if (isAudioMuted) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    // Hyoshigi wooden clapper click
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(980, now);
+                    osc.frequency.exponentialRampToValueAtTime(620, now + 0.045);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                    osc.start(now);
+                    osc.stop(now + 0.045);
+                } else if (type === 'score') {
+                    // Koto pentatonic arpeggio chime
+                    const notes = [587.33, 783.99];
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.065);
+                        gain.gain.setValueAtTime(0.16, now + i * 0.065);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.18);
+                        osc.start(now + i * 0.065);
+                        osc.stop(now + i * 0.065 + 0.18);
+                    });
+                } else if (type === 'taiko') {
+                    // Deep Taiko drum boom
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(145, now);
+                    osc.frequency.exponentialRampToValueAtTime(48, now + 0.25);
+                    gain.gain.setValueAtTime(0.32, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'jump') {
+                    // Retro ninja whistle leap
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(660, now + 0.11);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                    osc.start(now);
+                    osc.stop(now + 0.11);
+                } else if (type === 'hit') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.linearRampToValueAtTime(75, now + 0.09);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'gameover') {
+                    // Descending shamisen / chiptune cadence
+                    const freqs = [440, 392, 329.63, 293.66];
+                    freqs.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                        gain.gain.setValueAtTime(0.13, now + i * 0.11);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.15);
+                        osc.start(now + i * 0.11);
+                        osc.stop(now + i * 0.11 + 0.15);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleAudio() {
+            isAudioMuted = !isAudioMuted;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.innerHTML = isAudioMuted
+                ? '<i class="fa-solid fa-volume-xmark text-xs text-jp-torii"></i>'
+                : '<i class="fa-solid fa-volume-high text-xs text-jp-cyan"></i>';
+        }
+
+        // -------------------------------------------------------------
+        // 3. JAPANESE MOTIF AVATARS & 50 MINI-GAMES CATALOG
+        // -------------------------------------------------------------
+        const JP_AVATARS = [
+            { id: 'kitsune', icon: '🦊', label: 'Kitsune' },
+            { id: 'tanuki', icon: '🦝', label: 'Tanuki' },
+            { id: 'samurai', icon: '🥷', label: 'Ninja' },
+            { id: 'neko', icon: '🐱', label: 'Maneki' },
+            { id: 'shiba', icon: '🐕', label: 'Shiba' },
+            { id: 'oni', icon: '👹', label: 'Oni' },
+            { id: 'daruma', icon: '🎎', label: 'Daruma' },
+            { id: 'dragon', icon: '🐉', label: 'Ryū' }
+        ];
+
+        const MINI_GAMES = [
+            // ================= AGES 3–6 (10 Games) =================
+            { id: 1, title: 'Mochi Catch Festival', jp: 'もちキャッチ', age: '3-6', genre: 'Action & Arcade', icon: '🍡', rating: 4.9, isNew: true, desc: 'Catch sweet falling Dango & Mochi in your lacquer bowl!', engine: 'catcher', config: { item: '🍡', speed: 2.2, bg: '#13162b' } },
+            { id: 2, title: 'Sakura Petal Catch', jp: 'さくら舞う', age: '3-6', genre: 'Action & Arcade', icon: '🌸', rating: 4.9, isNew: false, desc: 'Gather gentle cherry blossom petals in a bamboo basket.', engine: 'catcher', config: { item: '🌸', speed: 2.0, bg: '#1a1124' } },
+            { id: 3, title: 'Tanuki Pop Meadow', jp: 'たぬきポップ', age: '3-6', genre: 'Action & Arcade', icon: '🦝', rating: 4.8, isNew: false, desc: 'Tap the playful Tanuki spirits as they pop up!', engine: 'whack', config: { target: '🦝', speed: 1200 } },
+            { id: 4, title: 'Origami Animal Match', jp: 'おりがみ神経衰弱', age: '3-6', genre: 'Puzzle & Brain', icon: '🦊', rating: 4.9, isNew: true, desc: 'Flip cards to match cute Japanese forest friends.', engine: 'memory', config: { pairs: 4, icons: ['🦊','🦝','🐼','🐸'] } },
+            { id: 5, title: 'Koto Melody Simon', jp: 'ことメロディ', age: '3-6', genre: 'Puzzle & Brain', icon: '🎶', rating: 4.7, isNew: false, desc: 'Follow the glowing lantern notes and repeat the tune!', engine: 'simon', config: {} },
+            { id: 6, title: 'Koi Pond Swim', jp: 'こいのぼり泳ぎ', age: '3-6', genre: 'Action & Arcade', icon: '🎏', rating: 4.8, isNew: false, desc: 'Guide a happy Koi fish to collect golden lotus petals.', engine: 'snake', config: { speed: 135, color: '#ff758f' } },
+            { id: 7, title: 'Baby Kappa Hop', jp: 'ちびカッパ跳び', age: '3-6', genre: 'Action & Arcade', icon: '🐢', rating: 4.8, isNew: false, desc: 'Tap to help little Kappa hop gently across river stones.', engine: 'jumper', config: { player: '🐢', obs: '🎋', speed: 2.6 } },
+            { id: 8, title: 'Shiba Puppy Kart', jp: 'しばいぬカート', age: '3-6', genre: 'Racing & Sim', icon: '🐕', rating: 4.9, isNew: true, desc: 'Steer cute Shiba Inu safely down the cherry blossom lane.', engine: 'racer', config: { player: '🐕', obs: '🪨', speed: 3.0 } },
+            { id: 9, title: 'Ukiyo-e Finger Paint', jp: 'おえかき浮世絵', age: '3-6', genre: 'Creative & Sports', icon: '🎨', rating: 4.9, isNew: false, desc: 'Paint colorful Mount Fuji scenes with magic brushes!', engine: 'paint', config: {} },
+            { id: 10, title: 'Taiko Drum Studio', jp: 'たいこスタジオ', age: '3-6', genre: 'Creative & Sports', icon: '🥁', rating: 5.0, isNew: true, desc: 'Tap festival Taiko drums and Koto strings to make music!', engine: 'synth', config: {} },
+
+            // ================= AGES 7–10 (10 Games) =================
+            { id: 11, title: 'Ramen Bowl Catch', jp: 'ラーメン大盛り', age: '7-10', genre: 'Action & Arcade', icon: '🍜', rating: 4.9, isNew: true, desc: 'Catch Naruto fishcakes & noodles while dodging chili bombs!', engine: 'catcher', config: { item: '🍥', hazard: '🌶️', speed: 3.6, bg: '#151226' } },
+            { id: 12, title: 'Kappa River Splash', jp: 'カッパ水しぶき', age: '7-10', genre: 'Action & Arcade', icon: '🥒', rating: 4.7, isNew: false, desc: 'Quick reflexes! Tap the splashing Kappa before he dives.', engine: 'whack', config: { target: '🐸', speed: 880 } },
+            { id: 13, title: 'Hanafuda Card Pairs', jp: '花札メモリー', age: '7-10', genre: 'Puzzle & Brain', icon: '🎴', rating: 4.8, isNew: false, desc: 'Match 12 traditional Japanese seasonal Hanafuda symbols.', engine: 'memory', config: { pairs: 6, icons: ['🌸','🍁','🌕','🎋',' Cranes'.trim() === 'Cranes' ? '🦢' : '🦢','🌊'] } },
+            { id: 14, title: 'Shinkansen Express', jp: '新幹線エクスプレス', age: '7-10', genre: 'Racing & Sim', icon: '🚄', rating: 4.9, isNew: true, desc: 'Guide the bullet train along neon tracks to collect energy!', engine: 'snake', config: { speed: 95, color: '#00f5d4' } },
+            { id: 15, title: 'Astro Kitsune', jp: '宇宙キツネ', age: '7-10', genre: 'Action & Arcade', icon: '🦊', rating: 4.9, isNew: true, desc: 'Pilot a star-fox ship and blast incoming space yokai!', engine: 'shooter', config: { player: '🦊', enemy: '👾', speed: 3.2 } },
+            { id: 16, title: 'Bamboo Breaker', jp: '竹ブレイカー', age: '7-10', genre: 'Action & Arcade', icon: '🎋', rating: 4.8, isNew: false, desc: 'Bounce a jade orb to shatter rows of bamboo tiles.', engine: 'breaker', config: { speed: 4.5, rows: 4, color: '#10b981' } },
+            { id: 17, title: 'Flappy Paper Crane', jp: '折り鶴フライト', age: '7-10', genre: 'Action & Arcade', icon: '🦢', rating: 4.8, isNew: false, desc: 'Flap your origami crane gracefully between crimson Torii gates.', engine: 'jumper', config: { player: '🦢', obs: '⛩️', speed: 3.8 } },
+            { id: 18, title: 'Gomoku 5-in-a-Row', jp: '五目並べ', age: '7-10', genre: 'Strategy & Board', icon: '⚫', rating: 4.7, isNew: false, desc: 'Classic Japanese board strategy: align stones against AI.', engine: 'tictactoe', config: {} },
+            { id: 19, title: 'Soroban Abacus Blitz', jp: 'そろばん計算', age: '7-10', genre: 'Puzzle & Brain', icon: '🧮', rating: 4.8, isNew: false, desc: 'Fast mental math inspired by the Japanese Soroban abacus!', engine: 'math', config: { maxNum: 20 } },
+            { id: 20, title: 'Kyudo Archery Target', jp: '弓道アーチェリー', age: '7-10', genre: 'Creative & Sports', icon: '🏹', rating: 4.9, isNew: true, desc: 'Time your shot to hit the moving Edo archery bullseye!', engine: 'whack', config: { target: '🎯', speed: 780 } },
+
+            // ================= AGES 11–15 (10 Games) =================
+            { id: 21, title: 'Starlight Lanterns', jp: '星灯りランタン', age: '11-15', genre: 'Action & Arcade', icon: '🏮', rating: 4.8, isNew: false, desc: 'Collect glowing Obon lanterns while avoiding dark shadows.', engine: 'catcher', config: { item: '🏮', hazard: '👻', speed: 4.6, bg: '#0c1021' } },
+            { id: 22, title: 'Ninja Shadow Reflex', jp: '忍者リフレックス', age: '11-15', genre: 'Action & Arcade', icon: '🥷', rating: 4.9, isNew: true, desc: 'Strike appearing shadow ninjas with lightning speed!', engine: 'whack', config: { target: '🥷', speed: 640 } },
+            { id: 23, title: 'Shrine Lantern Sequence', jp: '神社シーケンス', age: '11-15', genre: 'Puzzle & Brain', icon: '⛩️', rating: 4.7, isNew: false, desc: 'Memorize escalating sacred shrine lantern light sequences.', engine: 'simon', config: {} },
+            { id: 24, title: 'Neon Dragon Snake', jp: 'ネオン龍スネーク', age: '11-15', genre: 'Action & Arcade', icon: '🐉', rating: 4.9, isNew: true, desc: 'Steer the cyber dragon through Akihabara neon streets.', engine: 'snake', config: { speed: 72, color: '#ff2a5f' } },
+            { id: 25, title: 'Mecha Defender Tokyo', jp: 'メカ防衛隊', age: '11-15', genre: 'Action & Arcade', icon: '🤖', rating: 5.0, isNew: true, desc: 'Defend Neo-Tokyo from descending kaiju & drone waves!', engine: 'shooter', config: { player: '🤖', enemy: '🛸', speed: 4.2 } },
+            { id: 26, title: 'Neon Pachinko Bounce', jp: 'ネオンパチンコ', age: '11-15', genre: 'Action & Arcade', icon: '🔮', rating: 4.8, isNew: false, desc: 'High-energy Akihabara arcade ball & neon block smasher.', engine: 'breaker', config: { speed: 5.8, rows: 5, color: '#ff2a5f' } },
+            { id: 27, title: 'Ninja Rooftop Run', jp: '忍者屋上ラン', age: '11-15', genre: 'Action & Arcade', icon: '🌙', rating: 4.9, isNew: true, desc: 'Leap across moonlit Edo castle rooftops and dodge shurikens.', engine: 'jumper', config: { player: '🥷', obs: '🏯', speed: 5.0 } },
+            { id: 28, title: '2048 Edo Dynasty Tiles', jp: '江戸2048パズル', age: '11-15', genre: 'Puzzle & Brain', icon: '🀄', rating: 4.9, isNew: false, desc: 'Slide and merge tiles to forge the legendary 2048 tile!', engine: 'game2048', config: {} },
+            { id: 29, title: 'Katakana Speed Quiz', jp: 'カタカナクイズ', age: '11-15', genre: 'Puzzle & Brain', icon: '🈂️', rating: 4.8, isNew: true, desc: 'Identify Japanese Katakana & Hiragana characters fast!', engine: 'trivia', config: {} },
+            { id: 30, title: 'Sumo Ring Push', jp: '相撲リング押し', age: '11-15', genre: 'Creative & Sports', icon: '🤼', rating: 4.7, isNew: false, desc: 'Tap rapidly to push your rival out of the Dohyō sumo ring!', engine: 'sumo', config: {} },
+
+            // ================= AGES 16–20 (10 Games) =================
+            { id: 31, title: 'Daruma Drop Blitz', jp: 'だるま落とし', age: '16-20', genre: 'Action & Arcade', icon: '🎎', rating: 4.8, isNew: false, desc: 'Catch lucky Daruma dolls at high speed while dodging Oni masks!', engine: 'catcher', config: { item: '🎎', hazard: '👹', speed: 5.8, bg: '#140c1c' } },
+            { id: 32, title: 'Oni Mask Bonk Pro', jp: '鬼退治プロ', age: '16-20', genre: 'Action & Arcade', icon: '👹', rating: 4.9, isNew: true, desc: 'Sub-second precision aim training against elusive Oni demons.', engine: 'whack', config: { target: '👹', speed: 500 } },
+            { id: 33, title: 'Kanji Matrix Memory', jp: '漢字マトリックス', age: '16-20', genre: 'Puzzle & Brain', icon: '🈳', rating: 4.8, isNew: false, desc: 'Match 16 Japanese Kanji & cyber symbols before time runs out.', engine: 'memory', config: { pairs: 8, icons: ['侍','忍','龍','桜','月','火','水','風'] } },
+            { id: 34, title: 'Cyberpunk Ronin Grid', jp: '電脳浪人グリッド', age: '16-20', genre: 'Action & Arcade', icon: '⚔️', rating: 4.9, isNew: true, desc: 'Ultra-fast neon light-trail navigation in Neo-Shinjuku.', engine: 'snake', config: { speed: 52, color: '#ffb703' } },
+            { id: 35, title: 'Yokai Blaster EX', jp: '妖怪ブラスター', age: '16-20', genre: 'Action & Arcade', icon: '🔥', rating: 4.9, isNew: true, desc: 'Intense vertical arcade shooter against spirit boss waves!', engine: 'shooter', config: { player: '🚀', enemy: '👹', speed: 5.2 } },
+            { id: 36, title: 'Temple Block Smash', jp: '神殿ブロック崩し', age: '16-20', genre: 'Action & Arcade', icon: '⛩️', rating: 4.8, isNew: false, desc: 'Fast-velocity ball physics with 6 layers of temple armor.', engine: 'breaker', config: { speed: 7.0, rows: 6, color: '#ffb703' } },
+            { id: 37, title: 'Drift King Highway', jp: 'ドリフトキング首都高', age: '16-20', genre: 'Racing & Sim', icon: '🏎️', rating: 5.0, isNew: true, desc: 'High-speed Tokyo Wangan highway lane-weaving drift racer!', engine: 'racer', config: { player: '🏎️', obs: '🚛', speed: 7.5 } },
+            { id: 38, title: 'Minesweeper Ninja', jp: '忍者マインスイーパー', age: '16-20', genre: 'Strategy & Board', icon: '💣', rating: 4.9, isNew: false, desc: 'Deduce hidden ninja traps across a tactical 9x9 grid.', engine: 'minesweeper', config: { size: 9, mines: 14 } },
+            { id: 39, title: 'Tokyo Metro Rush', jp: '東京メトロラッシュ', age: '16-20', genre: 'Puzzle & Brain', icon: '🚇', rating: 4.7, isNew: false, desc: 'Rapid logic & calculation challenges at Shinjuku rush hour.', engine: 'math', config: { maxNum: 50 } },
+            { id: 40, title: 'Pixel Art Ukiyo-e', jp: 'ドット絵浮世絵', age: '16-20', genre: 'Creative & Sports', icon: '🖼️', rating: 4.9, isNew: true, desc: 'Craft retro 16x16 pixel art sprites with a Japanese palette.', engine: 'pixelart', config: {} },
+
+            // ================= AGES 20+ (10 Games) =================
+            { id: 41, title: 'Golden Maneki Catch', jp: '招き猫ゴールド', age: '20+', genre: 'Action & Arcade', icon: '🐱', rating: 4.9, isNew: false, desc: 'Gather golden Koban coins blessed by Maneki-neko.', engine: 'catcher', config: { item: '🪙', hazard: '💣', speed: 4.8, bg: '#121426' } },
+            { id: 42, title: 'Taiko Master Rhythm', jp: '太鼓達人リズム', age: '20+', genre: 'Creative & Sports', icon: '🥁', rating: 4.9, isNew: true, desc: 'Hit fast festival drum beats with pinpoint accuracy!', engine: 'whack', config: { target: '🥁', speed: 480 } },
+            { id: 43, title: 'Zen Garden Pairs', jp: '枯山水ペアーズ', age: '20+', genre: 'Puzzle & Brain', icon: '🪨', rating: 4.8, isNew: false, desc: 'Serene 16-card mindfulness matching puzzle.', engine: 'memory', config: { pairs: 8, icons: ['🍵','🎋','🌸','🪨','🏯','⛩️','🎏','🏮'] } },
+            { id: 44, title: 'Zen Dragon Infinite', jp: '禅ドラゴン無限', age: '20+', genre: 'Strategy & Board', icon: '🐲', rating: 4.9, isNew: false, desc: 'Smooth, meditative classic snake arcade mastery.', engine: 'snake', config: { speed: 78, color: '#00f5d4' } },
+            { id: 45, title: 'Galactic Samurai', jp: '銀河サムライ', age: '20+', genre: 'Action & Arcade', icon: '⚔️', rating: 5.0, isNew: true, desc: 'Retro 1980s Akihabara space shooter showdown!', engine: 'shooter', config: { player: '🛸', enemy: '👾', speed: 5.0 } },
+            { id: 46, title: 'Crystal Pagoda Breaker', jp: '五重塔ブレイカー', age: '20+', genre: 'Action & Arcade', icon: '🏯', rating: 4.8, isNew: false, desc: 'Classic Arkanoid-inspired precision brick destruction.', engine: 'breaker', config: { speed: 6.2, rows: 5, color: '#00f5d4' } },
+            { id: 47, title: 'Cyber Hoverbike Neo', jp: 'ネオバイク疾走', age: '20+', genre: 'Racing & Sim', icon: '🏍️', rating: 4.9, isNew: true, desc: 'Weave through futuristic Neo-Tokyo traffic on a cyber bike.', engine: 'racer', config: { player: '🏍️', obs: '🚓', speed: 7.2 } },
+            { id: 48, title: 'Lights Out Shrine', jp: '灯籠ライトアウト', age: '20+', genre: 'Strategy & Board', icon: '🕯️', rating: 4.9, isNew: true, desc: 'Toggle shrine lanterns so all lights align in harmony.', engine: 'lightsout', config: {} },
+            { id: 49, title: 'Shogun Grand 2048', jp: '将軍2048マスター', age: '20+', genre: 'Strategy & Board', icon: '👑', rating: 4.9, isNew: false, desc: 'Strategic sliding tile puzzle for grandmasters.', engine: 'game2048', config: {} },
+            { id: 50, title: 'Bonsai Zen Painter', jp: '盆栽アート', age: '20+', genre: 'Creative & Sports', icon: '🌲', rating: 5.0, isNew: true, desc: 'Relax and paint serene Bonsai trees & ink wash landscapes.', engine: 'paint', config: {} }
+        ];
+
+        // -------------------------------------------------------------
+        // 4. PLAYER PROFILE & LOCALSTORAGE PERSISTENCE
+        // -------------------------------------------------------------
+        let currentUser = {
+            nickname: 'Kitsune',
+            avatar: '🦊',
+            ageCategory: '7-10',
+            favorites: [],
+            highScores: {},
+            totalXP: 0
+        };
+
+        let currentActiveTab = 'all';
+        let activeGame = null;
+        let gameLoopId = null;
+        let currentScore = 0;
+        let isPaused = false;
+
+        function loadUserData() {
+            const saved = localStorage.getItem('GAME_WORLD_JP_V2');
+            if (saved) {
+                try {
+                    currentUser = { ...currentUser, ...JSON.parse(saved) };
+                } catch (e) {}
+            } else {
+                openPlayerSetupModal();
+            }
+            updatePlayerBadgeUI();
+        }
+
+        function saveUserData() {
+            localStorage.setItem('GAME_WORLD_JP_V2', JSON.stringify(currentUser));
+            updatePlayerBadgeUI();
+        }
+
+        function updatePlayerBadgeUI() {
+            document.getElementById('badge-nickname').textContent = currentUser.nickname || 'Kitsune';
+            document.getElementById('badge-avatar-icon').textContent = currentUser.avatar || '🦊';
+            document.getElementById('badge-age-tag').textContent = `Ages ${currentUser.ageCategory}`;
+            document.getElementById('badge-total-xp').textContent = `${currentUser.totalXP} XP`;
+            document.getElementById('fav-count').textContent = currentUser.favorites.length;
+
+            document.getElementById('banner-player-name').textContent = currentUser.nickname || 'Kitsune';
+            document.getElementById('banner-age-headline').textContent = `年齢別おすすめ • Tailored for Ages ${currentUser.ageCategory}`;
+
+            // Rank Progression in Japanese & English
+            let rank = '見習い • Arcade Novice';
+            if (currentUser.totalXP >= 250) rank = '侍チャレンジャー • Samurai Challenger';
+            if (currentUser.totalXP >= 1000) rank = '秋葉原プロ • Akihabara Pro';
+            if (currentUser.totalXP >= 2500) rank = '将軍レジェンド • Shogun Legend';
+            document.getElementById('stat-rank-title').textContent = rank;
+
+            const playedCount = Object.keys(currentUser.highScores).length;
+            document.getElementById('stat-played-count').textContent = playedCount;
+            document.getElementById('stat-high-score-count').textContent = playedCount;
+        }
+
+        // -------------------------------------------------------------
+        // 5. PLAYER SETUP MODAL & AVATAR PICKER
+        // -------------------------------------------------------------
+        let tempSelectedAge = '7-10';
+        let tempSelectedAvatar = '🦊';
+
+        function renderAvatarPicker() {
+            const container = document.getElementById('avatar-options-container');
+            if (!container) return;
+            container.innerHTML = JP_AVATARS.map(av => `
+                <button type="button" onclick="selectAvatar('${av.icon}')" id="av-btn-${av.icon}"
+                        class="avatar-choice-btn p-2 rounded-xl bg-[#090a14] border-2 ${tempSelectedAvatar === av.icon ? 'border-jp-cyan bg-jp-cyan/15 scale-105' : 'border-jp-border'} hover:border-jp-sakura flex flex-col items-center justify-center transition-all">
+                    <span class="text-2xl">${av.icon}</span>
+                    <span class="text-[9px] font-bold text-slate-300 mt-1">${av.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAvatar(icon) {
+            tempSelectedAvatar = icon;
+            renderAvatarPicker();
+            playSound('click');
+        }
+
+        function openPlayerSetupModal() {
+            tempSelectedAge = currentUser.ageCategory || '7-10';
+            tempSelectedAvatar = currentUser.avatar || '🦊';
+            document.getElementById('modal-nickname-input').value = currentUser.nickname || '';
+            renderAvatarPicker();
+            selectAgeCategory(tempSelectedAge);
+            document.getElementById('player-setup-modal').classList.remove('hidden');
+        }
+
+        function selectAgeCategory(age) {
+            tempSelectedAge = age;
+            document.querySelectorAll('.age-card-btn').forEach(btn => {
+                btn.classList.remove('border-jp-torii', 'bg-jp-torii/15');
+                btn.classList.add('border-jp-border', 'bg-[#090a14]');
+            });
+            const activeCard = document.getElementById(`age-card-${age}`);
+            if (activeCard) {
+                activeCard.classList.remove('border-jp-border', 'bg-[#090a14]');
+                activeCard.classList.add('border-jp-torii', 'bg-jp-torii/15');
+            }
+            playSound('click');
+        }
+
+        function savePlayerProfile() {
+            const nameInput = document.getElementById('modal-nickname-input').value.trim();
+            const errEl = document.getElementById('nickname-error');
+            if (nameInput.length < 2) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+            currentUser.nickname = nameInput;
+            currentUser.avatar = tempSelectedAvatar;
+            currentUser.ageCategory = tempSelectedAge;
+            saveUserData();
+            document.getElementById('player-setup-modal').classList.add('hidden');
+            renderGamesGrid();
+            playSound('score');
+        }
+
+        function showResetConfirm() {
+            document.getElementById('custom-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeResetConfirm() {
+            document.getElementById('custom-confirm-modal').classList.add('hidden');
+        }
+
+        function executeResetProgress() {
+            currentUser = {
+                nickname: 'Kitsune',
+                avatar: '🦊',
+                ageCategory: '7-10',
+                favorites: [],
+                highScores: {},
+                totalXP: 0
+            };
+            saveUserData();
+            renderGamesGrid();
+            closeResetConfirm();
+            playSound('taiko');
+        }
+
+        // -------------------------------------------------------------
+        // 6. TABS, SEARCH, FILTER & GRID RENDERING
+        // -------------------------------------------------------------
+        function setActiveTab(tab) {
+            currentActiveTab = tab;
+            document.querySelectorAll('nav button').forEach(b => {
+                b.classList.remove('bg-gradient-to-r', 'from-jp-torii', 'to-jp-crimson', 'text-white', 'shadow-md');
+                b.classList.add('text-slate-400');
+            });
+
+            const activeBtn = document.getElementById(`nav-tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('bg-gradient-to-r', 'from-jp-torii', 'to-jp-crimson', 'text-white', 'shadow-md');
+            }
+
+            const heroBanner = document.getElementById('hero-banner');
+            const highScoresSection = document.getElementById('high-scores-section');
+            const gamesGridSection = document.getElementById('games-grid').parentElement;
+
+            if (tab === 'scores') {
+                heroBanner.classList.add('hidden');
+                gamesGridSection.classList.add('hidden');
+                highScoresSection.classList.remove('hidden');
+                renderHighScoresList();
+            } else {
+                heroBanner.classList.remove('hidden');
+                gamesGridSection.classList.remove('hidden');
+                highScoresSection.classList.add('hidden');
+
+                if (tab === 'recommended') {
+                    document.getElementById('age-filter-select').value = currentUser.ageCategory;
+                } else if (tab === 'all') {
+                    document.getElementById('age-filter-select').value = 'ALL';
+                }
+                renderGamesGrid();
+            }
+            playSound('click');
+        }
+
+        function onSearchOrFilterChange() {
+            renderGamesGrid();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('age-filter-select').value = 'ALL';
+            document.getElementById('genre-filter-select').value = 'ALL';
+            document.getElementById('sort-select').value = 'popular';
+            renderGamesGrid();
+        }
+
+        function toggleFavorite(gameId, event) {
+            if (event) event.stopPropagation();
+            const idx = currentUser.favorites.indexOf(gameId);
+            if (idx > -1) {
+                currentUser.favorites.splice(idx, 1);
+            } else {
+                currentUser.favorites.push(gameId);
+            }
+            saveUserData();
+            renderGamesGrid();
+            playSound('click');
+        }
+
+        function playRandomGame() {
+            const randomIndex = Math.floor(Math.random() * MINI_GAMES.length);
+            openGameModal(MINI_GAMES[randomIndex].id);
+        }
+
+        function renderGamesGrid() {
+            const grid = document.getElementById('games-grid');
+            const noGames = document.getElementById('no-games-found');
+            
+            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const ageFilter = document.getElementById('age-filter-select').value;
+            const genreFilter = document.getElementById('genre-filter-select').value;
+            const sortFilter = document.getElementById('sort-select').value;
+
+            let filtered = MINI_GAMES.filter(game => {
+                const matchesSearch = game.title.toLowerCase().includes(searchQuery) ||
+                                      game.jp.toLowerCase().includes(searchQuery) ||
+                                      game.desc.toLowerCase().includes(searchQuery);
+                const matchesAge = ageFilter === 'ALL' || game.age === ageFilter;
+                const matchesGenre = genreFilter === 'ALL' || game.genre === genreFilter;
+                const matchesFavTab = currentActiveTab !== 'favorites' || currentUser.favorites.includes(game.id);
+
+                return matchesSearch && matchesAge && matchesGenre && matchesFavTab;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortFilter === 'name') return a.title.localeCompare(b.title);
+                if (sortFilter === 'newest') return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || b.id - a.id;
+                if (sortFilter === 'highscore') {
+                    return (currentUser.highScores[b.id] || 0) - (currentUser.highScores[a.id] || 0);
+                }
+                return b.rating - a.rating;
+            });
+
+            document.getElementById('grid-count-badge').textContent = `${filtered.length} Games`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noGames.classList.remove('hidden');
+                return;
+            }
+            noGames.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(game => {
+                const isFav = currentUser.favorites.includes(game.id);
+                const bestScore = currentUser.highScores[game.id] || 0;
+
+                return `
+                <div onclick="openGameModal(${game.id})" class="group bg-jp-card/95 border border-jp-border hover:border-jp-torii rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-jp-torii/25 cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <!-- Top Ribbon -->
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#090a14] text-jp-cyan border border-jp-border">
+                                Ages ${game.age}
+                            </span>
+                            ${game.isNew ? '<span class="text-[9px] font-jp font-black px-1.5 py-0.5 rounded bg-jp-lantern/20 text-jp-gold border border-jp-lantern/40">新着</span>' : ''}
+                        </div>
+                        <button onclick="toggleFavorite(${game.id}, event)" class="text-base transition-transform hover:scale-125" title="Favorite">
+                            <i class="${isFav ? 'fa-solid fa-heart text-jp-torii' : 'fa-regular fa-heart text-slate-500'}"></i>
+                        </button>
+                    </div>
+
+                    <!-- Icon, Katakana & English Title -->
+                    <div class="text-center my-2">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition-transform duration-300 drop-shadow">
+                            ${game.icon}
+                        </div>
+                        <div class="text-[10px] font-jp font-bold text-jp-sakura tracking-wider mb-0.5">
+                            ${game.jp}
+                        </div>
+                        <h4 class="font-display font-extrabold text-sm text-white group-hover:text-jp-cyan transition-colors line-clamp-1">
+                            ${game.title}
+                        </h4>
+                        <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 font-normal leading-snug">
+                            ${game.desc}
+                        </p>
+                    </div>
+
+                    <!-- Footer & Start CTA -->
+                    <div class="mt-3 pt-3 border-t border-jp-border/80 flex items-center justify-between text-xs">
+                        <div class="text-left">
+                            <div class="text-[9px] text-slate-500 font-bold uppercase">Best</div>
+                            <div class="text-xs font-display font-black text-jp-gold">${bestScore}</div>
+                        </div>
+                        <button class="px-3 py-1.5 rounded-xl bg-jp-torii/20 group-hover:bg-gradient-to-r group-hover:from-jp-torii group-hover:to-jp-crimson text-jp-sakura group-hover:text-white font-bold text-[11px] transition-all">
+                            PLAY • 遊ぶ <i class="fa-solid fa-play ml-1 text-[9px]"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function renderHighScoresList() {
+            const container = document.getElementById('high-scores-list');
+            const entries = Object.entries(currentUser.highScores);
+
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-10 text-center text-slate-400">
+                        まだスコアがありません • No high scores recorded yet. Play any game to enter the Hall of Fame!
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = entries.map(([gameId, score]) => {
+                const game = MINI_GAMES.find(g => g.id === parseInt(gameId));
+                if (!game) return '';
+                return `
+                    <div onclick="openGameModal(${game.id})" class="bg-[#090a14] border border-jp-border hover:border-jp-gold rounded-2xl p-3.5 flex items-center justify-between cursor-pointer transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">${game.icon}</span>
+                            <div>
+                                <div class="text-[10px] font-jp text-jp-sakura">${game.jp}</div>
+                                <h5 class="text-sm font-bold text-white">${game.title}</h5>
+                                <span class="text-[10px] text-jp-cyan">Ages ${game.age} • ${game.genre}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[9px] text-slate-400 uppercase font-bold">Best Score</div>
+                            <div class="text-base font-display font-black text-jp-gold">${score}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // -------------------------------------------------------------
+        // 7. GAME MODAL CONTROLLER
+        // -------------------------------------------------------------
+        function openGameModal(gameId) {
+            activeGame = MINI_GAMES.find(g => g.id === gameId);
+            if (!activeGame) return;
+
+            document.getElementById('game-modal-title').textContent = activeGame.title;
+            document.getElementById('game-modal-icon').textContent = activeGame.icon;
+            document.getElementById('game-modal-age').textContent = `Ages ${activeGame.age}`;
+            document.getElementById('game-modal-genre').textContent = `${activeGame.jp} • ${activeGame.genre}`;
+            document.getElementById('game-instruction-text').textContent = activeGame.desc;
+
+            currentScore = 0;
+            const best = currentUser.highScores[activeGame.id] || 0;
+            document.getElementById('game-score-display').textContent = '0';
+            document.getElementById('game-best-display').textContent = best;
+
+            const overlay = document.getElementById('game-overlay');
+            overlay.classList.remove('hidden');
+            document.getElementById('overlay-icon').textContent = activeGame.icon;
+            document.getElementById('overlay-jp-sub').textContent = `${activeGame.jp} • READY`;
+            document.getElementById('overlay-title').textContent = activeGame.title;
+            document.getElementById('overlay-subtitle').textContent = activeGame.desc;
+            document.getElementById('overlay-action-btn').textContent = 'スタート • START';
+
+            document.getElementById('game-modal').classList.remove('hidden');
+            playSound('taiko');
+        }
+
+        function closeGameModal() {
+            stopGameLoop();
+            document.onkeydown = null;
+            document.getElementById('game-modal').classList.add('hidden');
+        }
+
+        function startCurrentGame() {
+            document.getElementById('game-overlay').classList.add('hidden');
+            currentScore = 0;
+            updateScoreUI(0);
+            isPaused = false;
+            document.getElementById('btn-game-pause').innerHTML = '<i class="fa-solid fa-pause mr-1 text-jp-gold"></i> Pause';
+            initEngine(activeGame);
+            playSound('click');
+        }
+
+        function restartCurrentGame() {
+            stopGameLoop();
+            startCurrentGame();
+        }
+
+        function togglePauseGame() {
+            if (!activeGame) return;
+            isPaused = !isPaused;
+            const pauseBtn = document.getElementById('btn-game-pause');
+            pauseBtn.innerHTML = isPaused
+                ? '<i class="fa-solid fa-play mr-1 text-jp-cyan"></i> Resume'
+                : '<i class="fa-solid fa-pause mr-1 text-jp-gold"></i> Pause';
+            playSound('click');
+        }
+
+        function updateScoreUI(pts) {
+            currentScore = pts;
+            document.getElementById('game-score-display').textContent = currentScore;
+            
+            const best = currentUser.highScores[activeGame.id] || 0;
+            if (currentScore > best) {
+                currentUser.highScores[activeGame.id] = currentScore;
+                document.getElementById('game-best-display').textContent = currentScore;
+            }
+        }
+
+        function handleGameOver(finalScore) {
+            stopGameLoop();
+            playSound('gameover');
+
+            const best = currentUser.highScores[activeGame.id] || 0;
+            if (finalScore > best) {
+                currentUser.highScores[activeGame.id] = finalScore;
+            }
+            currentUser.totalXP += Math.floor(finalScore / 2) + 10;
+            saveUserData();
+            renderGamesGrid();
+
+            const overlay = document.getElementById('game-overlay');
+            document.getElementById('overlay-icon').textContent = '🏮';
+            document.getElementById('overlay-jp-sub').textContent = 'ゲームオーバー • STAGE COMPLETE';
+            document.getElementById('overlay-title').textContent = 'GAME OVER!';
+            document.getElementById('overlay-subtitle').textContent = `Score: ${finalScore}  |  Best Record: ${currentUser.highScores[activeGame.id]}`;
+            document.getElementById('overlay-action-btn').textContent = 'もう一度 • PLAY AGAIN';
+            overlay.classList.remove('hidden');
+        }
+
+        function stopGameLoop() {
+            if (gameLoopId) {
+                cancelAnimationFrame(gameLoopId);
+                clearInterval(gameLoopId);
+                gameLoopId = null;
+            }
+        }
+
+        // -------------------------------------------------------------
+        // 8. 10 COMPLETE PLAYABLE HTML5 CANVAS & DOM GAME ENGINES
+        // -------------------------------------------------------------
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        const domContainer = document.getElementById('game-dom-container');
+
+        function initEngine(game) {
+            stopGameLoop();
+            document.onkeydown = null;
+            canvas.onclick = null;
+            canvas.onmousemove = null;
+
+            const domEngines = ['memory', 'simon', 'tictactoe', 'minesweeper', 'game2048', 'lightsout', 'synth', 'paint', 'pixelart', 'math', 'trivia', 'sumo'];
+
+            if (domEngines.includes(game.engine)) {
+                canvas.classList.add('hidden');
+                domContainer.classList.remove('hidden');
+                initDomEngine(game);
+            } else {
+                domContainer.classList.add('hidden');
+                canvas.classList.remove('hidden');
+                canvas.width = 480;
+                canvas.height = 400;
+                initCanvasEngine(game);
+            }
+        }
+
+        function initCanvasEngine(game) {
+            if (game.engine === 'catcher') runCatcherEngine(game.config);
+            else if (game.engine === 'snake') runSnakeEngine(game.config);
+            else if (game.engine === 'shooter') runShooterEngine(game.config);
+            else if (game.engine === 'breaker') runBreakerEngine(game.config);
+            else if (game.engine === 'jumper') runJumperEngine(game.config);
+            else if (game.engine === 'racer') runRacerEngine(game.config);
+            else if (game.engine === 'whack') runWhackEngine(game.config);
+        }
+
+        // ENGINE 1: Falling Catcher (Mochi, Sakura, Ramen, Lanterns, Daruma, Maneki)
+        function runCatcherEngine(cfg) {
+            let basketX = canvas.width / 2 - 38;
+            const basketW = 76;
+            let items = [];
+            let score = 0;
+
+            const moveLeft = () => basketX = Math.max(0, basketX - 28);
+            const moveRight = () => basketX = Math.min(canvas.width - basketW, basketX + 28);
+
+            document.getElementById('btn-touch-left').onclick = moveLeft;
+            document.getElementById('btn-touch-right').onclick = moveRight;
+            document.onkeydown = (e) => {
+                if (e.key === 'ArrowLeft') moveLeft();
+                if (e.key === 'ArrowRight') moveRight();
+            };
+
+            canvas.onmousemove = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                basketX = Math.max(0, Math.min(canvas.width - basketW, (e.clientX - rect.left) * scaleX - basketW / 2));
+            };
+            canvas.ontouchmove = (e) => {
+                if (e.touches.length > 0) {
+                    const rect = canvas.getBoundingClientRect();
+                    const scaleX = canvas.width / rect.width;
+                    basketX = Math.max(0, Math.min(canvas.width - basketW, (e.touches[0].clientX - rect.left) * scaleX - basketW / 2));
+                }
+            };
+
+            function loop() {
+                if (!isPaused) {
+                    ctx.fillStyle = cfg.bg || '#0e1122';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Lacquer Bowl Basket
+                    ctx.fillStyle = '#ff2a5f';
+                    ctx.beginPath();
+                    ctx.roundRect(basketX, canvas.height - 28, basketW, 18, [4, 4, 14, 14]);
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffd166';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    if (Math.random() < 0.042) {
+                        items.push({
+                            x: Math.random() * (canvas.width - 34) + 8,
+                            y: -24,
+                            isHazard: cfg.hazard && Math.random() < 0.28,
+                            speed: (cfg.speed || 3) + Math.random() * 1.4
+                        });
+                    }
+
+                    for (let i = items.length - 1; i >= 0; i--) {
+                        let item = items[i];
+                        item.y += item.speed;
+
+                        ctx.font = '26px "Noto Sans JP", sans-serif';
+                        ctx.fillText(item.isHazard ? cfg.hazard : cfg.item, item.x, item.y);
+
+                        if (item.y >= canvas.height - 34 && item.y <= canvas.height - 6 && item.x >= basketX - 18 && item.x <= basketX + basketW) {
+                            if (item.isHazard) {
+                                handleGameOver(score);
+                                return;
+                            } else {
+                                score += 10;
+                                updateScoreUI(score);
+                                playSound('score');
+                                items.splice(i, 1);
+                            }
+                        } else if (item.y > canvas.height + 10) {
+                            items.splice(i, 1);
+                        }
+                    }
+                }
+                gameLoopId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // ENGINE 2: Reaction / Whack-a-Mole Grid (Tanuki, Ninja, Kappa, Taiko, Oni, Archery)
+        function runWhackEngine(cfg) {
+            let targetX = 240, targetY = 200;
+            let score = 0;
+            let misses = 0;
+
+            function spawnNewTarget() {
+                targetX = Math.random() * (canvas.width - 80) + 40;
+                targetY = Math.random() * (canvas.height - 80) + 40;
+            }
+
+            function drawTarget() {
+                ctx.fillStyle = '#090a14';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Neon Ring Target
+                ctx.strokeStyle = '#ff2a5f';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(targetX, targetY, 32, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.font = '36px "Noto Sans JP", sans-serif';
+                ctx.fillText(cfg.target || '🎯', targetX - 18, targetY + 13);
+            }
+
+            canvas.onclick = (e) => {
+                if (isPaused) return;
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clickX = (e.clientX - rect.left) * scaleX;
+                const clickY = (e.clientY - rect.top) * scaleY;
+
+                const dist = Math.hypot(clickX - targetX, clickY - targetY);
+                if (dist < 42) {
+                    score += 10;
+                    updateScoreUI(score);
+                    playSound('taiko');
+                    spawnNewTarget();
+                    drawTarget();
+                } else {
+                    misses++;
+                    playSound('hit');
+                    if (misses >= 5) handleGameOver(score);
+                }
+            };
+
+            spawnNewTarget();
+            drawTarget();
+            gameLoopId = setInterval(() => {
+                if (!isPaused) {
+                    spawnNewTarget();
+                    drawTarget();
+                }
+            }, cfg.speed || 850);
+        }
+
+        // ENGINE 3: Snake / Shinkansen / Koi / Cyber Dragon Runner
+        function runSnakeEngine(cfg) {
+            const gridSize = 20;
+            let snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }];
+            let dir = { x: 1, y: 0 };
+            let food = { x: 16, y: 10 };
+            let score = 0;
+
+            const turnLeft = () => { if (dir.x === 0) dir = { x: -1, y: 0 }; };
+            const turnRight = () => { if (dir.x === 0) dir = { x: 1, y: 0 }; };
+            const turnUp = () => { if (dir.y === 0) dir = { x: 0, y: -1 }; };
+            const turnDown = () => { if (dir.y === 0) dir = { x: 0, y: 1 }; };
+
+            document.getElementById('btn-touch-left').onclick = () => {
+                if (dir.x === 1) turnUp();
+                else if (dir.y === -1) turnLeft();
+                else if (dir.x === -1) turnDown();
+                else turnRight();
+            };
+            document.getElementById('btn-touch-right').onclick = () => {
+                if (dir.x === 1) turnDown();
+                else if (dir.y === 1) turnLeft();
+                else if (dir.x === -1) turnUp();
+                else turnRight();
+            };
+
+            document.onkeydown = (e) => {
+                if (e.key === 'ArrowLeft') turnLeft();
+                if (e.key === 'ArrowRight') turnRight();
+                if (e.key === 'ArrowUp') turnUp();
+                if (e.key === 'ArrowDown') turnDown();
+            };
+
+            function step() {
+                if (!isPaused) {
+                    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+                    if (head.x < 0 || head.x >= canvas.width / gridSize || head.y < 0 || head.y >= canvas.height / gridSize) {
+                        handleGameOver(score);
+                        return;
+                    }
+                    if (snake.some(s => s.x === head.x && s.y === head.y)) {
+                        handleGameOver(score);
+                        return;
+                    }
+
+                    snake.unshift(head);
+                    if (head.x === food.x && head.y === food.y) {
+                        score += 10;
+                        updateScoreUI(score);
+                        playSound('score');
+                        food = {
+                            x: Math.floor(Math.random() * (canvas.width / gridSize)),
+                            y: Math.floor(Math.random() * (canvas.height / gridSize))
+                        };
+                    } else {
+                        snake.pop();
+                    }
+
+                    ctx.fillStyle = '#090a14';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Golden Orb Food
+                    ctx.fillStyle = '#ffb703';
+                    ctx.beginPath();
+                    ctx.arc(food.x * gridSize + gridSize / 2, food.y * gridSize + gridSize / 2, 7, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Dragon / Train Segments
+                    snake.forEach((s, idx) => {
+                        ctx.fillStyle = idx === 0 ? '#ffd166' : (cfg.color || '#00f5d4');
+                        ctx.beginPath();
+                        ctx.roundRect(s.x * gridSize + 1, s.y * gridSize + 1, gridSize - 2, gridSize - 2, 5);
+                        ctx.fill();
+                    });
+                }
+            }
+
+            gameLoopId = setInterval(step, cfg.speed || 85);
+        }
+
+        // ENGINE 4: Space Shooter / Galaga Style (Astro Kitsune, Mecha Defender, Yokai Blaster)
+        function runShooterEngine(cfg) {
+            let shipX = canvas.width / 2 - 20;
+            let bullets = [];
+            let enemies = [];
+            let score = 0;
+            let frameCount = 0;
+
+            const fireLaser = () => {
+                bullets.push({ x: shipX + 16, y: canvas.height - 45 });
+                playSound('jump');
+            };
+
+            document.getElementById('btn-touch-left').onclick = () => shipX = Math.max(10, shipX - 28);
+            document.getElementById('btn-touch-right').onclick = () => shipX = Math.min(canvas.width - 45, shipX + 28);
+            document.getElementById('btn-touch-action').onclick = fireLaser;
+
+            document.onkeydown = (e) => {
+                if (e.key === 'ArrowLeft') shipX = Math.max(10, shipX - 24);
+                if (e.key === 'ArrowRight') shipX = Math.min(canvas.width - 45, shipX + 24);
+                if (e.key === ' ' || e.key === 'ArrowUp') fireLaser();
+            };
+
+            canvas.onmousemove = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                shipX = Math.max(10, Math.min(canvas.width - 45, (e.clientX - rect.left) * scaleX - 18));
+            };
+            canvas.onclick = fireLaser;
+
+            function loop() {
+                if (!isPaused) {
+                    frameCount++;
+                    ctx.fillStyle = '#070812';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Auto-fire every 22 frames for smooth mobile play
+                    if (frameCount % 22 === 0) {
+                        bullets.push({ x: shipX + 16, y: canvas.height - 45 });
+                    }
+
+                    // Player Ship
+                    ctx.font = '32px "Noto Sans JP", sans-serif';
+                    ctx.fillText(cfg.player || '🦊', shipX, canvas.height - 18);
+
+                    // Spawn Enemies
+                    if (Math.random() < 0.035) {
+                        enemies.push({
+                            x: Math.random() * (canvas.width - 40) + 10,
+                            y: -25,
+                            speed: (cfg.speed || 3.5) * 0.65
+                        });
+                    }
+
+                    // Update Bullets
+                    for (let b = bullets.length - 1; b >= 0; b--) {
+                        bullets[b].y -= 7;
+                        ctx.fillStyle = '#00f5d4';
+                        ctx.fillRect(bullets[b].x, bullets[b].y, 4, 12);
+                        if (bullets[b].y < 0) bullets.splice(b, 1);
+                    }
+
+                    // Update Enemies & Collisions
+                    for (let e = enemies.length - 1; e >= 0; e--) {
+                        let en = enemies[e];
+                        en.y += en.speed;
+                        ctx.font = '28px "Noto Sans JP", sans-serif';
+                        ctx.fillText(cfg.enemy || '👾', en.x, en.y);
+
+                        // Hit by laser
+                        let hit = false;
+                        for (let b = bullets.length - 1; b >= 0; b--) {
+                            if (Math.abs(bullets[b].x - (en.x + 12)) < 22 && Math.abs(bullets[b].y - en.y) < 22) {
+                                bullets.splice(b, 1);
+                                hit = true;
+                                break;
+                            }
+                        }
+
+                        if (hit) {
+                            enemies.splice(e, 1);
+                            score += 15;
+                            updateScoreUI(score);
+                            playSound('score');
+                            continue;
+                        }
+
+                        if (en.y > canvas.height - 20) {
+                            handleGameOver(score);
+                            return;
+                        }
+                    }
+                }
+                gameLoopId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // ENGINE 5: Breakout / Brick Breaker (Bamboo, Pachinko, Temple, Crystal Pagoda)
+        function runBreakerEngine(cfg) {
+            let paddleW = 86, paddleH = 12;
+            let paddleX = (canvas.width - paddleW) / 2;
+            let ballX = canvas.width / 2, ballY = canvas.height - 45;
+            let ballDX = (cfg.speed || 5) * 0.85, ballDY = -(cfg.speed || 5) * 0.85;
+            let score = 0;
+
+            let bricks = [];
+            let rows = cfg.rows || 4, cols = 6;
+            let bWidth = (canvas.width - 40) / cols;
+
+            function buildBricks() {
+                bricks = [];
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        bricks.push({ x: 20 + c * bWidth, y: 30 + r * 24, status: 1 });
+                    }
+                }
+            }
+            buildBricks();
+
+            document.getElementById('btn-touch-left').onclick = () => paddleX = Math.max(0, paddleX - 35);
+            document.getElementById('btn-touch-right').onclick = () => paddleX = Math.min(canvas.width - paddleW, paddleX + 35);
+            canvas.onmousemove = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                paddleX = Math.max(0, Math.min(canvas.width - paddleW, (e.clientX - rect.left) * scaleX - paddleW / 2));
+            };
+
+            function loop() {
+                if (!isPaused) {
+                    ctx.fillStyle = '#090a14';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    let activeCount = 0;
+                    bricks.forEach((b, idx) => {
+                        if (b.status === 1) {
+                            activeCount++;
+                            ctx.fillStyle = idx % 2 === 0 ? (cfg.color || '#ff2a5f') : '#ffb703';
+                            ctx.beginPath();
+                            ctx.roundRect(b.x + 2, b.y + 2, bWidth - 4, 18, 4);
+                            ctx.fill();
+                        }
+                    });
+
+                    if (activeCount === 0) buildBricks();
+
+                    // Paddle
+                    ctx.fillStyle = '#00f5d4';
+                    ctx.beginPath();
+                    ctx.roundRect(paddleX, canvas.height - 22, paddleW, paddleH, 6);
+                    ctx.fill();
+
+                    // Orb
+                    ctx.fillStyle = '#ffd166';
+                    ctx.beginPath();
+                    ctx.arc(ballX, ballY, 8, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ballX += ballDX;
+                    ballY += ballDY;
+
+                    if (ballX <= 8 || ballX >= canvas.width - 8) ballDX = -ballDX;
+                    if (ballY <= 8) ballDY = -ballDY;
+
+                    if (ballY >= canvas.height - 30 && ballX >= paddleX - 6 && ballX <= paddleX + paddleW + 6) {
+                        ballDY = -Math.abs(ballDY);
+                        playSound('hit');
+                    }
+
+                    bricks.forEach(b => {
+                        if (b.status === 1 && ballX >= b.x && ballX <= b.x + bWidth && ballY >= b.y && ballY <= b.y + 20) {
+                            b.status = 0;
+                            ballDY = -ballDY;
+                            score += 10;
+                            updateScoreUI(score);
+                            playSound('score');
+                        }
+                    });
+
+                    if (ballY > canvas.height) {
+                        handleGameOver(score);
+                        return;
+                    }
+                }
+                gameLoopId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // ENGINE 6: Endless Jumper / Torii Gate Hopper (Crane, Kappa, Ninja Rooftop)
+        function runJumperEngine(cfg) {
+            let playerY = 180, velocity = 0, gravity = 0.42;
+            let pipes = [];
+            let score = 0;
+            let frame = 0;
+
+            const jump = () => {
+                if (isPaused) return;
+                velocity = -7.2;
+                playSound('jump');
+            };
+
+            document.getElementById('btn-touch-action').onclick = jump;
+            canvas.onclick = jump;
+            document.onkeydown = (e) => { if (e.key === ' ' || e.key === 'ArrowUp') jump(); };
+
+            function loop() {
+                if (!isPaused) {
+                    frame++;
+                    ctx.fillStyle = '#0b0d1c';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    velocity += gravity;
+                    playerY += velocity;
+
+                    ctx.font = '30px "Noto Sans JP", sans-serif';
+                    ctx.fillText(cfg.player || '🦢', 65, playerY);
+
+                    if (frame % 95 === 0) {
+                        pipes.push({ x: canvas.width, topH: Math.random() * 150 + 45, passed: false });
+                    }
+
+                    for (let i = pipes.length - 1; i >= 0; i--) {
+                        let p = pipes[i];
+                        p.x -= (cfg.speed || 3.8);
+
+                        // Crimson Torii Pillar Obstacles
+                        ctx.fillStyle = '#ff2a5f';
+                        ctx.fillRect(p.x, 0, 38, p.topH);
+                        ctx.fillRect(p.x, p.topH + 125, 38, canvas.height - (p.topH + 125));
+                        ctx.fillStyle = '#ffb703';
+                        ctx.fillRect(p.x - 4, p.topH - 8, 46, 8);
+                        ctx.fillRect(p.x - 4, p.topH + 125, 46, 8);
+
+                        if (82 >= p.x && 65 <= p.x + 38 && (playerY - 22 <= p.topH || playerY >= p.topH + 122)) {
+                            handleGameOver(score);
+                            return;
+                        }
+
+                        if (!p.passed && p.x < 65) {
+                            p.passed = true;
+                            score += 10;
+                            updateScoreUI(score);
+                            playSound('score');
+                        }
+
+                        if (p.x < -45) pipes.splice(i, 1);
+                    }
+
+                    if (playerY > canvas.height || playerY < 5) {
+                        handleGameOver(score);
+                        return;
+                    }
+                }
+                gameLoopId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // ENGINE 7: Highway Drift Racer (Shiba Kart, Drift King, Cyber Hoverbike)
+        function runRacerEngine(cfg) {
+            let lane = 1;
+            const laneXs = [100, 240, 380];
+            let obstacles = [];
+            let score = 0;
+
+            document.getElementById('btn-touch-left').onclick = () => { lane = Math.max(0, lane - 1); playSound('click'); };
+            document.getElementById('btn-touch-right').onclick = () => { lane = Math.min(2, lane + 1); playSound('click'); };
+            document.onkeydown = (e) => {
+                if (e.key === 'ArrowLeft') { lane = Math.max(0, lane - 1); playSound('click'); }
+                if (e.key === 'ArrowRight') { lane = Math.min(2, lane + 1); playSound('click'); }
+            };
+
+            function loop() {
+                if (!isPaused) {
+                    ctx.fillStyle = '#111426';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Neon Highway Lanes
+                    ctx.strokeStyle = '#ff2a5f';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([18, 18]);
+                    ctx.beginPath();
+                    ctx.moveTo(170, 0); ctx.lineTo(170, canvas.height);
+                    ctx.moveTo(310, 0); ctx.lineTo(310, canvas.height);
+                    ctx.stroke();
+
+                    ctx.font = '38px "Noto Sans JP", sans-serif';
+                    ctx.fillText(cfg.player || '🏎️', laneXs[lane] - 19, canvas.height - 38);
+
+                    if (Math.random() < 0.032) {
+                        obstacles.push({
+                            lane: Math.floor(Math.random() * 3),
+                            y: -40,
+                            speed: cfg.speed || 5.5
+                        });
+                    }
+
+                    for (let i = obstacles.length - 1; i >= 0; i--) {
+                        let obs = obstacles[i];
+                        obs.y += obs.speed;
+                        ctx.fillText(cfg.obs || '🚛', laneXs[obs.lane] - 19, obs.y);
+
+                        if (obs.lane === lane && obs.y >= canvas.height - 76 && obs.y <= canvas.height - 18) {
+                            handleGameOver(score);
+                            return;
+                        }
+
+                        if (obs.y > canvas.height + 20) {
+                            obstacles.splice(i, 1);
+                            score += 10;
+                            updateScoreUI(score);
+                            playSound('score');
+                        }
+                    }
+                }
+                gameLoopId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // -------------------------------------------------------------
+        // 9. DOM ENGINES (Memory, Simon, Gomoku, 2048, LightsOut, Quiz, Sumo, Synth, PixelArt)
+        // -------------------------------------------------------------
+        function initDomEngine(game) {
+            domContainer.innerHTML = '';
+            if (game.engine === 'memory') runMemoryDom(game.config);
+            else if (game.engine === 'simon') runSimonDom();
+            else if (game.engine === 'math') runMathDom(game.config);
+            else if (game.engine === 'trivia') runKatakanaTriviaDom();
+            else if (game.engine === 'tictactoe') runTicTacToeDom();
+            else if (game.engine === 'game2048') run2048Dom();
+            else if (game.engine === 'lightsout') runLightsOutDom();
+            else if (game.engine === 'minesweeper') runMinesweeperDom(game.config);
+            else if (game.engine === 'sumo') runSumoDom();
+            else if (game.engine === 'synth') runSynthDom();
+            else if (game.engine === 'paint') runPaintDom();
+            else if (game.engine === 'pixelart') runPixelArtDom();
+        }
+
+        // Memory Match (Hanafuda, Origami, Kanji, Zen Garden)
+        function runMemoryDom(cfg) {
+            const icons = cfg.icons || ['🦊','🦝','🐼','🐸'];
+            const cards = [...icons, ...icons].sort(() => 0.5 - Math.random());
+            let flipped = [], matched = 0, score = 0;
+
+            domContainer.innerHTML = `
+                <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
+                    ${cards.map((icon, idx) => `
+                        <div onclick="onCardClick(${idx}, '${icon}')" id="card-${idx}" class="w-16 h-16 sm:w-20 sm:h-20 bg-[#12162b] rounded-2xl border-2 border-jp-border flex items-center justify-center text-3xl cursor-pointer hover:border-jp-torii transition-all shadow-md">
+                            <span class="hidden font-jp" id="card-val-${idx}">${icon}</span>
+                            <span id="card-cover-${idx}" class="text-jp-sakura text-xl">⛩️</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            window.onCardClick = (idx, icon) => {
+                if (flipped.length >= 2) return;
+                const valEl = document.getElementById(`card-val-${idx}`);
+                if (!valEl || !valEl.classList.contains('hidden')) return;
+
+                valEl.classList.remove('hidden');
+                document.getElementById(`card-cover-${idx}`).classList.add('hidden');
+                document.getElementById(`card-${idx}`).classList.add('bg-jp-torii/25', 'border-jp-gold');
+
+                flipped.push({ idx, icon });
+                playSound('click');
+
+                if (flipped.length === 2) {
+                    if (flipped[0].icon === flipped[1].icon && flipped[0].idx !== flipped[1].idx) {
+                        matched += 2;
+                        score += 25;
+                        updateScoreUI(score);
+                        playSound('score');
+                        flipped = [];
+                        if (matched === cards.length) setTimeout(() => handleGameOver(score), 400);
+                    } else {
+                        setTimeout(() => {
+                            flipped.forEach(c => {
+                                const v = document.getElementById(`card-val-${c.idx}`);
+                                const cov = document.getElementById(`card-cover-${c.idx}`);
+                                const box = document.getElementById(`card-${c.idx}`);
+                                if (v && cov && box) {
+                                    v.classList.add('hidden');
+                                    cov.classList.remove('hidden');
+                                    box.classList.remove('bg-jp-torii/25', 'border-jp-gold');
+                                }
+                            });
+                            flipped = [];
+                        }, 700);
+                    }
+                }
+            };
+        }
+
+        // Koto Melody Simon Sequence
+        function runSimonDom() {
+            const pads = [
+                { id: 0, label: '春 • Spring', color: 'bg-jp-torii', freq: 293.66 },
+                { id: 1, label: '夏 • Summer', color: 'bg-jp-cyan', freq: 392.00 },
+                { id: 2, label: '秋 • Autumn', color: 'bg-jp-lantern', freq: 440.00 },
+                { id: 3, label: '冬 • Winter', color: 'bg-purple-500', freq: 587.33 }
+            ];
+            let sequence = [];
+            let playerIdx = 0;
+            let score = 0;
+            let canClick = false;
+
+            domContainer.innerHTML = `
+                <div class="text-center max-w-xs mx-auto">
+                    <div id="simon-status" class="text-xs font-bold text-jp-gold mb-4">Watch the Lantern Sequence...</div>
+                    <div class="grid grid-cols-2 gap-3">
+                        ${pads.map(p => `
+                            <button id="simon-pad-${p.id}" onclick="pressSimonPad(${p.id})" class="w-28 h-24 rounded-2xl ${p.color} opacity-45 text-white font-extrabold text-xs shadow-lg transition-all">
+                                ${p.label}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            function flashPad(id) {
+                const el = document.getElementById(`simon-pad-${id}`);
+                if (!el) return;
+                el.classList.remove('opacity-45');
+                el.classList.add('opacity-100', 'scale-105');
+                playSound('score');
+                setTimeout(() => {
+                    el.classList.remove('opacity-100', 'scale-105');
+                    el.classList.add('opacity-45');
+                }, 350);
+            }
+
+            function nextRound() {
+                canClick = false;
+                playerIdx = 0;
+                sequence.push(Math.floor(Math.random() * 4));
+                document.getElementById('simon-status').textContent = 'Watch Carefully...';
+                sequence.forEach((padId, step) => {
+                    setTimeout(() => {
+                        flashPad(padId);
+                        if (step === sequence.length - 1) {
+                            setTimeout(() => {
+                                canClick = true;
+                                const st = document.getElementById('simon-status');
+                                if (st) st.textContent = 'Your Turn! Repeat the Melody';
+                            }, 400);
+                        }
+                    }, (step + 1) * 600);
+                });
+            }
+
+            window.pressSimonPad = (id) => {
+                if (!canClick) return;
+                flashPad(id);
+                if (id === sequence[playerIdx]) {
+                    playerIdx++;
+                    if (playerIdx === sequence.length) {
+                        score += 20;
+                        updateScoreUI(score);
+                        setTimeout(nextRound, 600);
+                    }
+                } else {
+                    handleGameOver(score);
+                }
+            };
+
+            nextRound();
+        }
+
+        // Soroban Math Blitz
+        function runMathDom(cfg) {
+            let score = 0;
+            let currentAns = 0;
+
+            function nextQuestion() {
+                const n1 = Math.floor(Math.random() * (cfg.maxNum || 12)) + 1;
+                const n2 = Math.floor(Math.random() * (cfg.maxNum || 12)) + 1;
+                currentAns = n1 + n2;
+                const options = [currentAns, currentAns + 2, Math.max(1, currentAns - 3), currentAns + 4].sort(() => 0.5 - Math.random());
+
+                domContainer.innerHTML = `
+                    <div class="text-center max-w-sm mx-auto">
+                        <div class="text-xs text-jp-sakura font-jp font-bold mb-1">そろばん計算 • SOROBAN QUIZ</div>
+                        <div class="text-3xl font-display font-black text-white mb-6">${n1} + ${n2} = ?</div>
+                        <div class="grid grid-cols-2 gap-3">
+                            ${options.map(opt => `
+                                <button onclick="checkMathAns(${opt})" class="py-4 rounded-2xl bg-[#12162b] hover:bg-jp-torii border border-jp-border text-xl font-display font-bold text-jp-cyan hover:text-white transition-all shadow-lg">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.checkMathAns = (val) => {
+                if (val === currentAns) {
+                    score += 15;
+                    updateScoreUI(score);
+                    playSound('score');
+                    nextQuestion();
+                } else {
+                    handleGameOver(score);
+                }
+            };
+            nextQuestion();
+        }
+
+        // Katakana & Japanese Trivia Quiz
+        function runKatakanaTriviaDom() {
+            const bank = [
+                { q: 'サクラ (Sakura)', ans: 'Cherry Blossom', opts: ['Cherry Blossom', 'Mount Fuji', 'Bullet Train', 'Samurai'] },
+                { q: 'ニンジャ (Ninja)', ans: 'Shinobi Warrior', opts: ['Shinobi Warrior', 'Rice Ball', 'Green Tea', 'Lantern'] },
+                { q: 'ラーメン (Ramen)', ans: 'Noodle Soup', opts: ['Noodle Soup', 'Origami Crane', 'Drum', 'Fox Spirit'] },
+                { q: 'キツネ (Kitsune)', ans: 'Fox Spirit', opts: ['Fox Spirit', 'Dragon', 'Cat', 'Turtle'] },
+                { q: 'タイコ (Taiko)', ans: 'Japanese Drum', opts: ['Japanese Drum', 'Temple Gate', 'Sword', 'Fan'] },
+                { q: 'ネコ (Neko)', ans: 'Cat', opts: ['Cat', 'Dog', 'Raccoon', 'Bird'] }
+            ];
+            let score = 0;
+
+            function nextQ() {
+                const item = bank[Math.floor(Math.random() * bank.length)];
+                const shuffled = [...item.opts].sort(() => 0.5 - Math.random());
+
+                domContainer.innerHTML = `
+                    <div class="text-center max-w-sm mx-auto">
+                        <div class="text-xs text-jp-gold font-bold mb-2">What does this Japanese word mean?</div>
+                        <div class="text-2xl sm:text-3xl font-jp font-black text-jp-cyan mb-6">${item.q}</div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            ${shuffled.map(o => `
+                                <button onclick="checkKana('${o}', '${item.ans}')" class="p-3.5 rounded-xl bg-[#12162b] hover:bg-jp-torii border border-jp-border text-xs sm:text-sm font-bold text-white transition-all">
+                                    ${o}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.checkKana = (picked, correct) => {
+                if (picked === correct) {
+                    score += 15;
+                    updateScoreUI(score);
+                    playSound('score');
+                    nextQ();
+                } else {
+                    handleGameOver(score);
+                }
+            };
+            nextQ();
+        }
+
+        // Gomoku / Board Strategy
+        function runTicTacToeDom() {
+            let board = Array(9).fill(null);
+            let score = 0;
+
+            function renderBoard() {
+                domContainer.innerHTML = `
+                    <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto">
+                        ${board.map((cell, idx) => `
+                            <button onclick="playTicTacCell(${idx})" class="w-20 h-20 bg-[#12162b] border-2 border-jp-border hover:border-jp-torii rounded-2xl flex items-center justify-center text-3xl font-black">
+                                ${cell || ''}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            window.playTicTacCell = (idx) => {
+                if (board[idx]) return;
+                board[idx] = '🌸';
+                playSound('click');
+
+                if (checkWin('🌸')) {
+                    score += 50;
+                    updateScoreUI(score);
+                    setTimeout(() => handleGameOver(score), 300);
+                    return;
+                }
+
+                const empty = board.map((v, i) => v === null ? i : null).filter(v => v !== null);
+                if (empty.length > 0) {
+                    const ai = empty[Math.floor(Math.random() * empty.length)];
+                    board[ai] = '👹';
+                    if (checkWin('👹')) {
+                        setTimeout(() => handleGameOver(score), 300);
+                        return;
+                    }
+                } else {
+                    board = Array(9).fill(null);
+                }
+                renderBoard();
+            };
+
+            function checkWin(p) {
+                const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+                return wins.some(w => w.every(i => board[i] === p));
+            }
+            renderBoard();
+        }
+
+        // 2048 Edo Tiles (Real Sliding & Merging Logic)
+        function run2048Dom() {
+            let grid = Array(16).fill(0);
+            let score = 0;
+
+            function spawn() {
+                const empty = grid.map((v, i) => v === 0 ? i : null).filter(v => v !== null);
+                if (empty.length > 0) {
+                    grid[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
+                }
+            }
+
+            function slideRow(row) {
+                let arr = row.filter(v => v !== 0);
+                for (let i = 0; i < arr.length - 1; i++) {
+                    if (arr[i] === arr[i + 1]) {
+                        arr[i] *= 2;
+                        score += arr[i];
+                        arr[i + 1] = 0;
+                    }
+                }
+                arr = arr.filter(v => v !== 0);
+                while (arr.length < 4) arr.push(0);
+                return arr;
+            }
+
+            function move(dir) {
+                let old = [...grid];
+                for (let r = 0; r < 4; r++) {
+                    let row = [];
+                    for (let c = 0; c < 4; c++) {
+                        if (dir === 'LEFT') row.push(grid[r * 4 + c]);
+                        if (dir === 'RIGHT') row.push(grid[r * 4 + (3 - c)]);
+                        if (dir === 'UP') row.push(grid[c * 4 + r]);
+                        if (dir === 'DOWN') row.push(grid[(3 - c) * 4 + r]);
+                    }
+                    let merged = slideRow(row);
+                    for (let c = 0; c < 4; c++) {
+                        if (dir === 'LEFT') grid[r * 4 + c] = merged[c];
+                        if (dir === 'RIGHT') grid[r * 4 + (3 - c)] = merged[c];
+                        if (dir === 'UP') grid[c * 4 + r] = merged[c];
+                        if (dir === 'DOWN') grid[(3 - c) * 4 + r] = merged[c];
+                    }
+                }
+                if (JSON.stringify(old) !== JSON.stringify(grid)) {
+                    spawn();
+                    updateScoreUI(score);
+                    playSound('score');
+                    render();
+                }
+            }
+
+            function render() {
+                domContainer.innerHTML = `
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="grid grid-cols-4 gap-2 bg-[#12162b] p-3 rounded-2xl border border-jp-border">
+                            ${grid.map(val => `
+                                <div class="w-14 h-14 rounded-xl flex items-center justify-center font-display font-black text-base ${val ? 'bg-gradient-to-br from-jp-torii to-jp-lantern text-white shadow' : 'bg-[#090a14] text-transparent'}">
+                                    ${val || ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="move2048('UP')" class="px-3 py-1.5 bg-slate-800 rounded-lg text-xs font-bold">↑</button>
+                            <button onclick="move2048('DOWN')" class="px-3 py-1.5 bg-slate-800 rounded-lg text-xs font-bold">↓</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.move2048 = move;
+            document.getElementById('btn-touch-left').onclick = () => move('LEFT');
+            document.getElementById('btn-touch-right').onclick = () => move('RIGHT');
+            document.getElementById('btn-touch-action').onclick = () => move('UP');
+
+            document.onkeydown = (e) => {
+                if (e.key === 'ArrowLeft') move('LEFT');
+                if (e.key === 'ArrowRight') move('RIGHT');
+                if (e.key === 'ArrowUp') move('UP');
+                if (e.key === 'ArrowDown') move('DOWN');
+            };
+
+            spawn(); spawn(); render();
+        }
+
+        // Lights Out Shrine Lantern Puzzle
+        function runLightsOutDom() {
+            let cells = Array(16).fill(false).map(() => Math.random() < 0.5);
+            let score = 0;
+
+            function toggle(idx) {
+                const targets = [idx, idx - 1, idx + 1, idx - 4, idx + 4];
+                targets.forEach(t => {
+                    if (t >= 0 && t < 16) {
+                        if (Math.abs((t % 4) - (idx % 4)) <= 1) {
+                            cells[t] = !cells[t];
+                        }
+                    }
+                });
+                score += 10;
+                updateScoreUI(score);
+                playSound('click');
+                render();
+                if (cells.every(c => c)) handleGameOver(score + 100);
+            }
+
+            function render() {
+                domContainer.innerHTML = `
+                    <div class="text-center">
+                        <div class="text-xs text-jp-gold font-bold mb-3">Light up all 16 Shrine Lanterns!</div>
+                        <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
+                            ${cells.map((lit, i) => `
+                                <button onclick="toggleLantern(${i})" class="w-16 h-16 rounded-2xl text-2xl transition-all border-2 ${lit ? 'bg-jp-lantern/30 border-jp-gold lantern-glow' : 'bg-[#12162b] border-jp-border opacity-50'}">
+                                    🏮
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.toggleLantern = toggle;
+            render();
+        }
+
+        // Minesweeper Ninja
+        function runMinesweeperDom(cfg) {
+            const size = cfg.size || 8;
+            const total = size * size;
+            let mines = new Set();
+            while (mines.size < (cfg.mines || 10)) {
+                mines.add(Math.floor(Math.random() * total));
+            }
+            let revealed = Array(total).fill(false);
+            let score = 0;
+
+            function render() {
+                domContainer.innerHTML = `
+                    <div class="grid gap-1 bg-[#12162b] p-2.5 rounded-2xl border border-jp-border" style="grid-template-columns: repeat(${size}, minmax(0, 1fr));">
+                        ${revealed.map((rev, idx) => `
+                            <button onclick="revealNinjaCell(${idx})" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg font-bold text-xs flex items-center justify-center ${rev ? 'bg-jp-cyan/20 text-jp-cyan border border-jp-cyan/40' : 'bg-[#090a14] hover:bg-slate-800 border border-jp-border'}">
+                                ${rev ? '🍃' : '⛩️'}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            window.revealNinjaCell = (idx) => {
+                if (revealed[idx]) return;
+                if (mines.has(idx)) {
+                    handleGameOver(score);
+                    return;
+                }
+                revealed[idx] = true;
+                score += 15;
+                updateScoreUI(score);
+                playSound('click');
+                render();
+            };
+            render();
+        }
+
+        // Sumo Ring Push (Tapping Battle)
+        function runSumoDom() {
+            let pos = 50; // 0 = lose, 100 = win
+            let score = 0;
+
+            function render() {
+                domContainer.innerHTML = `
+                    <div class="text-center w-full max-w-sm mx-auto">
+                        <div class="text-xs font-bold text-jp-sakura mb-3">Tap Rapidly to Push Rival Out of the Ring!</div>
+                        <div class="w-full h-16 bg-[#12162b] border-2 border-jp-gold rounded-full relative flex items-center px-4 overflow-hidden mb-5">
+                            <div class="text-3xl transition-all duration-75" style="margin-left: ${pos}%">🤼</div>
+                        </div>
+                        <button onclick="pushSumo()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-jp-torii to-jp-lantern text-white font-display font-black text-base shadow-xl active:scale-95">
+                            はっけよい • PUSH!
+                        </button>
+                    </div>
+                `;
+            }
+
+            window.pushSumo = () => {
+                pos += 7;
+                score += 10;
+                updateScoreUI(score);
+                playSound('taiko');
+                if (pos >= 85) {
+                    handleGameOver(score + 100);
+                    return;
+                }
+                render();
+            };
+
+            gameLoopId = setInterval(() => {
+                if (!isPaused) {
+                    pos -= 2.5;
+                    if (pos <= 5) {
+                        handleGameOver(score);
+                        return;
+                    }
+                    render();
+                }
+            }, 250);
+
+            render();
+        }
+
+        // Taiko Drum & Koto Pentatonic Synth Studio
+        function runSynthDom() {
+            const labels = ['ド • Taiko', 'レ • Koto', 'ミ • Fue', 'ソ • Bell', 'ラ • Shamisen', 'シ • Gong', 'ド+ • Sakura', 'ミ+ • Festival'];
+            const colors = ['from-jp-torii to-rose-600', 'from-amber-500 to-orange-600', 'from-jp-lantern to-yellow-500', 'from-emerald-500 to-teal-600', 'from-jp-cyan to-blue-600', 'from-indigo-500 to-purple-600', 'from-pink-500 to-rose-500', 'from-fuchsia-500 to-purple-600'];
+
+            domContainer.innerHTML = `
+                <div class="grid grid-cols-4 gap-3 max-w-md mx-auto text-center">
+                    ${JP_PENTATONIC.map((freq, idx) => `
+                        <button onclick="playJpSynth(${freq})" class="py-6 px-2 rounded-2xl bg-gradient-to-br ${colors[idx]} text-white font-jp font-black shadow-lg hover:scale-105 active:scale-95 transition-all text-xs">
+                            ${labels[idx]}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            window.playJpSynth = (freq) => {
+                try {
+                    initAudio();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.45);
+                    updateScoreUI(currentScore + 5);
+                } catch (e) {}
+            };
+        }
+
+        // Ukiyo-e & Bonsai Freehand Sketchbook
+        function runPaintDom() {
+            let brushColor = '#ff2a5f';
+            domContainer.innerHTML = `
+                <div class="flex flex-col items-center gap-3 w-full">
+                    <canvas id="paint-canvas" width="420" height="260" class="bg-[#fdf6e3] rounded-2xl border-2 border-jp-gold shadow-inner cursor-crosshair"></canvas>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button onclick="setJpBrush('#ff2a5f')" class="w-7 h-7 rounded-full bg-[#ff2a5f] border-2 border-white"></button>
+                        <button onclick="setJpBrush('#111827')" class="w-7 h-7 rounded-full bg-[#111827] border-2 border-white"></button>
+                        <button onclick="setJpBrush('#10b981')" class="w-7 h-7 rounded-full bg-[#10b981] border-2 border-white"></button>
+                        <button onclick="setJpBrush('#ffb703')" class="w-7 h-7 rounded-full bg-[#ffb703] border-2 border-white"></button>
+                        <button onclick="clearPaintCanvas()" class="px-3 py-1.5 bg-jp-torii rounded-xl text-xs font-bold text-white ml-2">Clear • 消す</button>
+                    </div>
+                </div>
+            `;
+
+            const pCanvas = document.getElementById('paint-canvas');
+            const pCtx = pCanvas.getContext('2d');
+            let drawing = false;
+
+            window.setJpBrush = (c) => { brushColor = c; playSound('click'); };
+            window.clearPaintCanvas = () => { pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height); playSound('click'); };
+
+            pCanvas.onmousedown = () => drawing = true;
+            pCanvas.onmouseup = () => drawing = false;
+            pCanvas.onmousemove = (e) => {
+                if (!drawing) return;
+                const rect = pCanvas.getBoundingClientRect();
+                pCtx.fillStyle = brushColor;
+                pCtx.beginPath();
+                pCtx.arc(e.clientX - rect.left, e.clientY - rect.top, 6, 0, Math.PI * 2);
+                pCtx.fill();
+                updateScoreUI(currentScore + 1);
+            };
+        }
+
+        // Pixel Art Ukiyo-e Sprite Grid
+        function runPixelArtDom() {
+            let activeColor = '#ff2a5f';
+            const cells = Array(144).fill('#090a14');
+
+            domContainer.innerHTML = `
+                <div class="flex flex-col items-center gap-3">
+                    <div class="grid grid-cols-12 gap-0.5 bg-jp-border p-1.5 rounded-xl">
+                        ${cells.map((_, i) => `
+                            <div onclick="paintPixel(${i})" id="px-${i}" class="w-5 h-5 bg-[#090a14] cursor-pointer hover:opacity-80"></div>
+                        `).join('')}
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="setPxColor('#ff2a5f')" class="w-6 h-6 rounded bg-[#ff2a5f] border border-white"></button>
+                        <button onclick="setPxColor('#00f5d4')" class="w-6 h-6 rounded bg-[#00f5d4] border border-white"></button>
+                        <button onclick="setPxColor('#ffb703')" class="w-6 h-6 rounded bg-[#ffb703] border border-white"></button>
+                        <button onclick="setPxColor('#ffffff')" class="w-6 h-6 rounded bg-white border border-slate-500"></button>
+                        <button onclick="setPxColor('#090a14')" class="px-2 py-1 bg-slate-800 rounded text-[10px] font-bold">Eraser</button>
+                    </div>
+                </div>
+            `;
+
+            window.setPxColor = (c) => { activeColor = c; playSound('click'); };
+            window.paintPixel = (i) => {
+                const el = document.getElementById(`px-${i}`);
+                if (el) el.style.backgroundColor = activeColor;
+                updateScoreUI(currentScore + 2);
+                playSound('click');
+            };
+        }
+
+        // -------------------------------------------------------------
+        // 10. INITIALIZE ON WINDOW LOAD
+        // -------------------------------------------------------------
+        window.onload = function () {
+            initSakuraPetals();
+            loadUserData();
+            renderGamesGrid();
+        };
+    </script>
+</body>
+</html>
